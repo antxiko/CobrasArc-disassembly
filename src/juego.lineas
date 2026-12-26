@@ -1,0 +1,232 @@
+# Comentarios de la aventura. El formato, en tools/basic.py (comentarios)
+S 1 LA PREPARACION. La cinta deja el programa en 0x8200 y src/juego_mueve.asm lo baja aqui. Aqui estan las reglas del juego; pintar, escribir, hablar y mover la flecha lo hacen las rutinas de src/codigo.asm.
+1 Salta las dos lineas que siguen, que solo sirven como trampolin
+2 El GOSUB cambia de destino: la linea 9990 escribe dentro de el (0x8010) el numero de linea al que hay que ir. Asi se hace un GOSUB a una linea calculada, que el BASIC no tiene
+3 Lo mismo con un GOTO: la linea 9985 escribe el destino en 0x801B
+5 Reserva 1500 bytes para textos y todo desde 0xCB00 para las rutinas. CTRL+STOP empieza de nuevo (9999). USR0 ejecuta la direccion que se le pasa; USR1 pinta un dibujo; USR2 escribe un texto; USR3, una letra; USR4 pinta una localidad; USR5 coge un objeto. 0xFCAB es CAPST: mayusculas fijas, para la pregunta de la linea 98
+10 O% es el reparto de los objetos (0 a 21) y P% la localidad donde se empieza: 49, 52 o 55. Los dos salen al azar. Pinta la pantalla del juego, el titulo al doble de tamano (dibujo 1) y los creditos (texto 51)
+S 20 LA MUSICA DEL TITULO: tres voces con PLAY. Cada voz va repitiendo trozos guardados en variables, y entre PLAY y PLAY se mira si han pulsado algo.
+20 La segunda voz: acompanamiento en mi
+21 El mismo acompanamiento en fa
+22 La introduccion de la primera voz
+23 De la D$ a la P$, la melodia, trozo a trozo
+26 Un silencio de un compas
+32 El final de la melodia, que enlaza con N$
+36 La tercera voz sobre mi
+37 La tercera voz sobre fa
+38 Los tonos de las tres voces: velocidad, envolvente, octava y duracion
+39 La introduccion, sola, dos veces. Despues entra en la melodia (44)
+40 Al repetir, la introduccion ya va con las otras dos voces
+41 Una tecla, y a elegir los mandos. Solo se mira aqui, asi que la musica acaba antes el trozo que tenga pedido
+44 La melodia empieza aqui
+46 Cambia a fa
+50 Un compas sin melodia
+70 Y vuelta a empezar, sin fin
+S 97 ELEGIR LOS MANDOS
+97 0x0090 es GICINI, de la BIOS: calla el PSG de golpe. Luego pregunta teclado o joystick (texto 69)
+98 Solo vale T o J, en mayuscula
+99 0xCB08: 1, joystick. 0xCB07: la voz, quitada. Las variables: TE% puerta del templo abierta; BA%, SI%, CO%, RE%, LL% y ES%, llevar balsa, silex, copa, reloj, llave y espada; HE%, DR%, D2% y CB%, siguen vivos el Hechicero, los dos dragones y el Principe Cobra; WA%, GR%, GU%, DA%, SE% y SV%, los seis personajes; PS%, todavia no se ha dado un paso
+S 100 LLEGAR A UNA LOCALIDAD. P% es el numero: hasta la 55, un plano de 7 de ancho (fila x 7 + columna); de la 56 en adelante, los interiores, de 2 de ancho.
+100 Reparte a los personajes (5500), pinta la localidad (USR4), busca su descripcion en la linea 2000 + P% y la escribe. En la 3 (el Arca) no se dicen las salidas. Si hay algo en el suelo (0xCB0E), avisa: texto 68
+101 Quien esta aqui. PE% = 1: Servax
+102 2: Sivilix
+103 4: Graudler, siempre en la 9
+104 5: Dragora
+105 6: Gurka
+110 Lo que pasa al llegar esta en la linea 2100 + 20 x P%
+S 150 LA ORDEN SIGUIENTE
+150 Si hay alguien, habla el primero
+155 Mueve la flecha hasta que se elige un icono (0xD0B4). O1% es el icono, de 1 a 14, y O2% lo que se haya elegido con el. De la 5 en adelante no son rumbos
+160 Los iconos van oeste, norte, sur, este, y las salidas norte, sur, oeste, este: la cuenta los pone en el mismo orden. En BASIC una comparacion cierta vale -1. O2% es la salida: 0, no se puede (texto 65)
+165 El primer paso de la partida, si es desde uno de los sitios donde se empieza: aparece Wambel (600)
+170 R% es el ancho del plano: 7, o 2 en los interiores. Norte resta una fila, sur la suma, oeste y este son uno menos y uno mas
+190 Con el Hechicero vivo solo da tiempo a una orden: PO% es la localidad donde se dio la anterior. A la segunda, mata (2650)
+210 Apunta donde se ha dado la orden y va a la linea 3500 + 100 x O1%: 4000 mirar, 4100 cassette, 4200 terminar, 4300 coger, 4400 consultar, 4500 usar, 4600 situacion, 4700 entrar, 4800 salir y 4900 voz
+S 300 LOS PERSONAJES. OP% se queda con quien ha hablado, por si se saca la espada (5400).
+300 Cada uno en su linea, 300 + 100 x OP%
+400 Servax, el enano verde (escena 82). Una de cada cinco veces cuenta que la copa sirve contra el Principe Cobra (texto 78)
+500 Sivilix, el enano purpura (escena 83). Una de cada cinco veces dice que el silex vence al Hechicero (79)
+510 A% en vez de A en la linea de antes: da lo mismo, no se vuelve a mirar
+600 Wambel, senor de las lluvias (escena 78). "Wambel dice:" (96) que el poder del Principe Cobra es inmenso y que la fuerza mistica ayudara (100)
+610 Con la voz puesta ya ha pasado bastante tiempo hablando
+620 Una pausa para poder leerlo
+700 Graudler, el filosofo (escena 79). Siete de cada diez veces no dice nada
+710 Las otras tres: la sorpresa del oeste (80), que no se vaya al norte (81) o que el silex mata al Principe Cobra (82), que es mentira
+800 Dragora, la hechicera (escena 81). Con la llave ya no dice nada
+810 Sin el reloj, lo pide (83)
+820 Con el reloj da la llave (84). DA%=0: desaparece para siempre
+900 Gurka, el barbaro (escena 80). Sin la llave no hace nada
+910 Con ella, la roba (85): la quita de lo que se lleva (0xD80B) y GU%=2 apunta que la tiene el. H4% es a cual de sus tres sitios se va
+920 16, 57 o 64
+S 2000 LAS DESCRIPCIONES. Una linea por localidad (2000 + P%) que deja en M% el numero de su texto. Muchas saltan a otra que dice lo mismo; las que solo llevan un apostrofo son localidades a las que no se llega o que no se describen aqui.
+2000 0: una caverna en los subterraneos
+2002 1: un corredor del laberinto
+2003 3: el Arca de la Cobra (texto 2)
+2004 4: el pozo de lodo (texto 5)
+2006 6: el Principe Cobra, vivo (texto 3, y luego la escena 75) o muerto (4). V% lleva la escena en los bits de abajo y si hay que pintarla en el 7
+2008 8: el pozo
+2010 10: la puerta del Templo Cobra, con el dragon vivo (6) o muerto (7) y la escena 76
+2011 11: el pozo
+2017 17: el Castillo de Glouster, por fuera (texto 8)
+2020 20: el Templo Magico, por fuera (texto 9)
+2027 27: el Hechicero, vivo (10) o muerto (11), y la escena 77
+2051 51: te hundes
+2028 28: el mar (12). Tambien en 30, 32, 34, 47 y 50
+2029 29: el mar con temporal (13). Tambien en 31, 43 y 54
+2033 33: te hundes (14)
+2035 35: amanece en la cordillera (15)
+2036 36: de dia (16)
+2037 37: de noche (17)
+2038 38: la orilla del mar (18), donde esta la balsa
+2041 41: el desierto de Niobia (19)
+2049 49: Hyrga, en el Himalaya (20). Aqui se puede empezar
+2050 50: el mar
+2052 52: la ciudad de Greystone (21). Aqui se puede empezar
+2055 55: Vendha, en el desierto (22). Aqui se puede empezar
+2056 56: dentro del Templo Magico (23)
+2060 60: un corredor
+2061 61: una caverna
+2062 62: dentro del Castillo de Glouster (24)
+2066 66: el dragon del castillo, vivo (25) o muerto (26), con la escena 76
+2067 67: el pozo
+2080 La pausa: 200 vueltas
+S 2100 LO QUE PASA AL LLEGAR: linea 2100 + 20 x P%. Las que no dicen nada caen, linea a linea, en la primera que hace algo.
+2100 0 (y 1): nada, sigue hasta la 2140
+2140 2: a esperar la orden
+2160 3: el Arca. Se acabo, bien
+2180 4: el pozo de lodo (0xD538) y fin
+2200 5: nada
+2220 6: con el Principe Cobra muerto no pasa nada
+2225 Vivo y sin la copa: tira al pozo (texto 54)
+2230 Con la copa: se la quita, se la bebe y cae muerto (55). La copa no se borra de lo que se lleva
+2240 7: nada
+2260 8: el pozo
+2280 9: nada
+2300 10: el dragon del templo no ataca si esta muerto o si se lleva la espada
+2310 Sin ella, mata (texto 53)
+2320 11: el pozo
+2340 12 a 25: nada
+2640 27: el Hechicero no ataca al llegar si esta muerto o si se lleva el silex
+2650 Mata (texto 27)
+2660 28: en el mar sin la balsa, te ahogas (52)
+2740 32: el mar
+2760 33: te hundes siempre, con balsa o sin ella
+2780 34: el mar
+2960 43: el mar
+3040 47: el mar
+3100 50: el mar
+3120 51: te hundes, como en la 33
+3180 54: el mar
+3420 66: el dragon del castillo, igual que el otro
+3440 67: el pozo
+S 4000 ICONO 5, LA LUPA: mirar
+4000 O2% = 0: han pulsado dos veces
+4010 Lo que hay en el suelo; nada, texto 62
+4015 0xCB19 + objeto, si se lleva; 0xCB13 + objeto, la localidad donde estaba
+4020 Primero la lupa, al doble, y despues el objeto de cerca (escenas 68 a 73)
+4050 Dos pulsaciones: solo lo dice
+4060 "Ves" (39), el objeto (40 a 45) y un punto
+4070 "No veo nada en especial"
+S 4100 ICONO 6, EL CASSETTE: cargar y guardar. La partida son los 38 bytes de 0xCB07 a 0xCB2C.
+4100 Un error al cargar o al guardar acaba en la 9995. O2% = 0: se ha salido del menu
+4105 O1% = 0, LOAD; 1, SAVE. O2% = 0, disco; 1, cinta
+4110 Guardar en disco. 0xFFA7 es el gancho PHYD: un 201 (RET) quiere decir que no hay unidad de disco, y entonces va a la cinta
+4120 Guardar en cinta
+4140 Un 255 en el primer byte: si no se carga nada, no pasara la comprobacion. &H25 es cuanto mas alla se carga: 0xCB2C, para no pisar la partida que se esta jugando
+4150 Cargar de cinta
+4160 Comprueba uno a uno que los valores sean posibles. La voz y el mando, 0 o 1; el reparto, hasta 21
+4164 Las salidas y el objeto de esta localidad y de la anterior
+4170 Los objetos y los vivos y muertos, 0 o 1
+4174 La localidad, hasta la 67
+4176 Los personajes: Servax, Sivilix, Wambel y Graudler, 0 o 1; Dragora, hasta 6, porque le toca el sitio del objeto
+4177 Esta comprobacion queria ser para Gurka, que puede valer 2, pero T% se ha quedado en el primero de los seis: mira otra vez a Sivilix, y a Gurka nadie lo comprueba
+4179 Todo bien: la partida cargada pasa a su sitio
+4180 Cuatro valores de 0 o 1 ...
+4185 ... y uno hasta 6
+4190 "ERROR DE CARGA..." (35)
+S 4200 ICONO 7, STOP
+4200 ABORT: a la puntuacion
+4210 VOLVER, o nada: repinta la localidad
+S 4300 ICONO 8, COGER
+4300 Lo que hay en el suelo
+4310 Ya se lleva
+4321 Un objeto por linea: copa, reloj, silex, llave, espada y balsa
+4330 Lo pinta en lo que se lleva (USR5), dice "Has cogido" y lo quita del suelo (0xD79E)
+S 4400 ICONO 9, EL FUEGO: consultar
+4400 De quince veces, cuatro dan una pista (textos 29 a 32); las otras once, "Tu fuerza mistica esta muy debilitada" (33)
+S 4500 ICONO 10, USAR. O2% es el objeto elegido.
+4500 No ha elegido ninguno
+4505 La copa y el reloj no se usan: actuan solos
+4510 El silex
+4520 La llave
+4530 La espada
+4540 Queda la balsa: solo en la orilla (localidades 35 a 41) ...
+4550 ... y si se lleva
+4560 Una fila al norte: al mar
+S 4600 ICONO 11, LA BRUJULA: hacia donde queda el Templo Cobra
+4600 El templo esta en la fila 0, columna 3 (localidad 3). V% es la fila y H% de que lado queda: por debajo de la fila 0 hay que ir al norte ("nor", 71), y si es la misma columna, "norte" (71 y 72). En los interiores la cuenta sale igual, aunque no tenga sentido
+4610 Este (60) u oeste (59)
+4615 Un paso atras para borrar la coma, y un punto
+4620 Y las salidas
+S 4700 ICONO 12, ENTRAR
+4700 El Templo Cobra
+4710 El Castillo de Glouster (17) y el Templo Magico (20)
+4720 De la 17 a la 62; de la 20 a la 56
+4730 Con el dragon vivo no deja (48)
+4740 La puerta esta cerrada (64)
+4745 Con el Principe Cobra vivo no se puede entrar, aunque no dice por que (38)
+4750 A la 3: el Arca
+S 4800 ICONO 13, SALIR
+4800 Solo desde las puertas de los dos interiores
+4810 De la 62 a la 17; de la 56 a la 20
+4900 ICONO 14, LA OREJA: pone y quita la voz. NOT se aplica a toda la suma, asi que sale 1 menos lo que habia
+S 5000 LA LLAVE, EL SILEX Y LA ESPADA
+5000 La llave: solo en la puerta del Templo Cobra
+5010 Sin ella (46)
+5015 Dos de cada tres veces se atasca (47)
+5020 Abre o cierra
+5100 El silex: solo contra el Hechicero
+5120 Muerto
+5210 El final de las descripciones de quien puede estar vivo o muerto: primero el texto M%, luego, si sigue vivo, su escena, y despues el texto W%
+5220 Sin el bit 7 esta muerto: no se pinta
+5270 La puerta del templo abierta (escena 74)
+5300 La espada: contra quien haya hablado (OP%) ...
+5305 ... contra el dragon del templo ...
+5310 ... o contra el del castillo
+5320 "No veo a nadie" (50)
+5340 Muerto
+5370 Muerto
+5400 Servax: la maldicion (5620)
+5410 Sivilix: lo mismo
+5420 Graudler: muere sin mas; da puntos (linea 9000)
+5430 Dragora: muere sin mas, y con ella la manera de conseguir la llave
+5440 Gurka
+5460 Si no ha robado la llave, muere y ya esta
+5470 Si la tiene, se recupera (86)
+5490 "Has matado a" (101) y su nombre
+S 5500 DONDE ESTAN LOS PERSONAJES. Se llama al llegar a cada localidad.
+5500 La primera vez, y despues una de cada cuatro, cambian de sitio
+5510 Servax, en la 0 o en la 7
+5511 Sivilix, en la 58 o en la 65
+5512 Dragora, en la 15 o en la 25
+5513 Gurka, en la 16, en la 57 o en la 64
+5600 Coger la llave, venga de Dragora o de Gurka
+5620 La maldicion del enano verde o purpura (102 a 105): espera una tecla y se acaba la partida
+S 9000 EL FINAL
+9000 La puntuacion, en tantos por ciento. BA sin el % es otra variable, que vale siempre 0: la balsa no da sus 5 puntos. Y el dragon del templo cuenta dos veces: la segunda tenia que ser D2%, el del castillo. Lo mas que se puede sacar es 95 %
+9001 Una tecla y de vuelta al titulo: RUN borra todas las variables
+9030 Las lineas 9030 y 9040 no las llama nadie
+9100 Antes de guardar o de coger algo, las variables pasan a la memoria que se guarda, desde 0xCB1A
+9110 Al cargar, el camino contrario, y pantalla nueva
+9120 Vuelve a poner en su recuadro lo que se llevaba: 51994 es 0xCB1A
+9900 Primero vacia las teclas que hubiera ...
+9905 ... y espera una nueva
+S 9950 LO QUE SE REPITE
+9950 "O.K."
+9960 "No esta aqui"
+9970 "Eso no lo puedes hacer"
+9980 "Aqui esta" y el nombre del personaje PR%
+9985 Escribe el numero de linea L% dentro del GOTO de la linea 3. El 14 es el codigo de "viene un numero de linea": hay que reponerlo porque el BASIC, al ejecutarlo, lo cambia por la direccion (13)
+9990 Lo mismo en el GOSUB de la linea 2
+9995 El error de cinta o de disco: avisa y sigue la partida
+9999 CTRL+STOP

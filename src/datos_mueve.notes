@@ -1,0 +1,15 @@
+B 0xD265 El final del fichero DAT. Pone la RAM en las paginas 0 y 1, donde normalmente estan la BIOS y el BASIC, y baja ahi los textos,
+B 0xD265 los dibujos y las letras: lo que la cinta deja en 0x8300 pasa a 0x009B.
+L 0xD265 lleva_a_la_RAM_de_abajo
+C 0xD265 Sin la BIOS en su sitio, una interrupcion colgaria el ordenador
+C 0xD266 Las ranuras con RAM en las cuatro paginas, que encontro SEGM
+C 0xD269 Fuera la ROM: desde aqui, las paginas 0 y 1 son RAM
+C 0xD26B Y las subranuras, por si la RAM esta en una ranura expandida
+C 0xD26E 0xFFFF es el registro de subranuras; sin expandir, es RAM normal y no pasa nada
+C 0xD271 Lo que ha dejado la cinta
+C 0xD274 No desde 0: los primeros 155 bytes quedan libres
+C 0xD277 20479 bytes: lo de la cinta son 20325, y con ellos van esta misma rutina y memoria sin usar
+C 0xD27A A su sitio
+C 0xD27C Las ranuras que habia
+C 0xD27F Vuelven la BIOS y el BASIC, y los datos quedan debajo
+C 0xD281 Con la BIOS puesta ya puede haber interrupciones

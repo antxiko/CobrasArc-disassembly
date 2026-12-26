@@ -1,0 +1,11 @@
+B 0xA094 El final del fichero PRO. Baja la aventura de 0x8200 a 0x8000, encima del cargador, y la arranca. El cargador llega aqui con
+B 0xA094 A=USR(A), no con la R del BLOAD: asi le da tiempo a quitar antes la trampa de los errores (0xFFB1).
+L 0xA094 lleva_y_arranca
+C 0xA094 La aventura, tal como la ha dejado la cinta
+C 0xA097 Donde empieza la memoria del BASIC
+C 0xA09A 7828 bytes: el programa en BASIC, ni uno mas
+C 0xA09D Encima del cargador
+C 0xA09F Primera direccion libre detras del programa
+C 0xA0A2 VARTAB: ahi empiezan las variables del BASIC
+C 0xA0A5 RUN, por dentro de la ROM: 0x73AC borra las variables y ejecuta desde la primera linea
+D 0xA0A8 0xA0A9 sobra El byte de mas que graba BSAVE al poner el final uno mas alla

@@ -1,0 +1,508 @@
+# Cobra's Arc - notas de los datos (fichero DAT). El formato, en tools/mkasm.py
+B 0x009B Lo que va debajo de la ROM: en la RAM de las paginas 0 y 1, desde 0x009B. Primero, los 107 textos del juego, seguidos: cada
+B 0x009B uno empieza con un 0xFF y se busca contando (0xCED7). Codigos: 0x0D, linea nueva; 8, un paso atras; 0x40 es la letra enie y
+B 0x009B 0x7F el signo de copyright (las letras, en 0x4D00).
+B 0x009B 
+B 0x009B Las letras de los textos son las de la lista ASCII; una linea son 42.
+D 0x009B 0x00D5 texto_0 Texto 0: "Estas en una caverna,en los subterraneos del laberinto./"
+F 0x009B 24
+D 0x00D5 0x00FB texto_1 Texto 1: "Estas en un corredor del laberinto./"
+F 0x00D5 24
+D 0x00FB 0x012B texto_2 Texto 2: "Enhorabuena, has hallado el Arca de la Cobra./"
+F 0x00FB 24
+D 0x012B 0x0152 texto_3 Texto 3: "El Principe Cobra te impide el paso./"
+F 0x012B 24
+D 0x0152 0x0172 texto_4 Texto 4: "Ves al Principe Cobra muerto./"
+F 0x0152 24
+D 0x0172 0x0192 texto_5 Texto 5: "Has caido en el pozo de lodo./"
+F 0x0172 24
+D 0x0192 0x01C4 texto_6 Texto 6: "Un dragon custodia la entrada del Templo Cobra./"
+F 0x0192 24
+D 0x01C4 0x0206 texto_7 Texto 7: "Hay un dragon muerto,a los pies de la pu-erta del Templo Cobra./"
+F 0x01C4 24
+D 0x0206 0x023E texto_8 Texto 8: "Te encuentras en la entrada del Castillo de Glouster./"
+F 0x0206 24
+D 0x023E 0x0261 texto_9 Texto 9: "Te hallas ante el Templo Magico./"
+F 0x023E 24
+D 0x0261 0x0287 texto_10 Texto 10: "Estas ante el Hechicero del Templo./"
+F 0x0261 24
+D 0x0287 0x02AE texto_11 Texto 11: "Ves al Hechicero muerto en el suelo./"
+F 0x0287 24
+D 0x02AE 0x02D4 texto_12 Texto 12: "Ves el mar ligeramente embravecido./"
+F 0x02AE 24
+D 0x02D4 0x0304 texto_13 Texto 13: "Ves el mar embravecido.Se acerca un temporal./"
+F 0x02D4 24
+D 0x0304 0x032A texto_14 Texto 14: "El temporal ha aumentado,te hundes./"
+F 0x0304 24
+D 0x032A 0x0355 texto_15 Texto 15: "Amanece.Te encuentras en una cordillera./"
+F 0x032A 24
+D 0x0355 0x037D texto_16 Texto 16: "Es de dia,te hallas en la cordillera./"
+F 0x0355 24
+D 0x037D 0x03A5 texto_17 Texto 17: "Ha anochecido.Estas en la cordillera./"
+F 0x037D 24
+D 0x03A5 0x03C3 texto_18 Texto 18: "Estas en la orilla del mar./"
+F 0x03A5 24
+D 0x03C3 0x03E5 texto_19 Texto 19: "Estas en el desierto de Niobia./"
+F 0x03C3 24
+D 0x03E5 0x042C texto_20 Texto 20: "SITUACION:Hyrga-Cordillera del Himalaya-Al suroeste del Templo Cobra./"
+F 0x03E5 24
+D 0x042C 0x0470 texto_21 Texto 21: "SITUACION:Ciudad amurallada de Greystone.-Al sur del Templo Cobra./"
+F 0x042C 24
+D 0x0470 0x04B2 texto_22 Texto 22: "SITUACION:Vendha-Desierto de Niobia-Al sureste del Templo Cobra./"
+F 0x0470 24
+D 0x04B2 0x04E1 texto_23 Texto 23: "Te hallas en el interior del Templo Magi-co./"
+F 0x04B2 24
+D 0x04E1 0x0505 texto_24 Texto 24: "Estas en el Castillo de Glouster./"
+F 0x04E1 24
+D 0x0505 0x0541 texto_25 Texto 25: "El dragon del Castillo de Glouster no te permite avanzar./"
+F 0x0505 24
+D 0x0541 0x0580 texto_26 Texto 26: "El dragon del Castillo de Glouster yace  muerto en el suelo./"
+F 0x0541 24
+D 0x0580 0x05B7 texto_27 Texto 27: "El Hechicero conjura contra ti,te has de-sintegrado./"
+F 0x0580 24
+D 0x05B7 0x05E6 texto_28 Texto 28: "El tiempo se ha detenido,huye a toda pri-sa./"
+F 0x05B7 24
+D 0x05E6 0x061C texto_29 Texto 29: "Destruir al Hechicero lo conseguiras con el tiempo./"
+F 0x05E6 24
+D 0x061C 0x063D texto_30 Texto 30: "El Principe Cobra es abstemio./"
+F 0x061C 24
+D 0x063D 0x067A texto_31 Texto 31: "En el Castillo de Glouster:Nunca Se Esclarece Nada Oscuro./"
+F 0x063D 24
+D 0x067A 0x06A1 texto_32 Texto 32: "Solo una puerta responde a la clave./"
+F 0x067A 24
+D 0x06A1 0x06CA texto_33 Texto 33: "Tu fuerza mistica esta muy debilitada./"
+F 0x06A1 24
+D 0x06CA 0x06EC texto_34 Texto 34: "Pulse una tecla para continuar /"
+F 0x06CA 24
+D 0x06EC 0x06FF texto_35 Texto 35: "ERROR DE CARGA.../"
+F 0x06EC 24
+D 0x06FF 0x070F texto_36 Texto 36: "No esta aqui./"
+F 0x06FF 24
+D 0x070F 0x0715 texto_37 Texto 37: "O.K./"
+F 0x070F 24
+D 0x0715 0x072E texto_38 Texto 38: "Eso no lo puedes hacer./"
+F 0x0715 24
+D 0x072E 0x0734 texto_39 Texto 39: "Ves"
+F 0x072E 24
+D 0x0734 0x0743 texto_40 Texto 40: "la copa de oro"
+F 0x0734 24
+D 0x0743 0x0755 texto_41 Texto 41: "el reloj de arena"
+F 0x0743 24
+D 0x0755 0x075E texto_42 Texto 42: "el silex"
+F 0x0755 24
+D 0x075E 0x0767 texto_43 Texto 43: "la llave"
+F 0x075E 24
+D 0x0767 0x0771 texto_44 Texto 44: "la espada"
+F 0x0767 24
+D 0x0771 0x077A texto_45 Texto 45: "la balsa"
+F 0x0771 24
+D 0x077A 0x0790 texto_46 Texto 46: "Necesitas la llave./"
+F 0x077A 24
+D 0x0790 0x07AB texto_47 Texto 47: "La llave se ha atascado./"
+F 0x0790 24
+D 0x07AB 0x07C5 texto_48 Texto 48: "El dragon te lo impide./"
+F 0x07AB 24
+D 0x07C5 0x07F8 texto_49 Texto 49: "La aventura ha llegado a su fin.Has realizado un"
+F 0x07C5 24
+D 0x07F8 0x080A texto_50 Texto 50: "No veo a nadie./"
+F 0x07F8 24
+D 0x080A 0x087D texto_51 Texto 51: "COBRA'S ARC - (c) Luis Mezquita GRANADA 1986Adaptacion:Marcos Jouron  Graficos:Snatcho             DINAMIC Software/"
+F 0x080A 24
+D 0x087D 0x08D8 texto_52 Texto 52: "Has caido al mar las fuertes corrientes te arrastran lejos de la orilla.Estas ahogandote./"
+F 0x087D 24
+D 0x08D8 0x0921 texto_53 Texto 53: "El dragon cae sobre ti,desgarrandote la cabeza.Mueres instantaneamente./"
+F 0x08D8 24
+D 0x0921 0x095E texto_54 Texto 54: "El Principe Cobra te aprisiona y te arroja al pozo de lodo./"
+F 0x0921 24
+D 0x095E 0x09A5 texto_55 Texto 55: "El Principe Cobra te arrebata la copa y se la bebe,cayendo fulminado./"
+F 0x095E 24
+D 0x09A5 0x09AE texto_56 Texto 56: "SALIDAS:"
+F 0x09A5 24
+D 0x09AE 0x09B5 texto_57 Texto 57: "Norte,"
+F 0x09AE 24
+D 0x09B5 0x09BA texto_58 Texto 58: "sur,"
+F 0x09B5 24
+D 0x09BA 0x09C1 texto_59 Texto 59: "oeste,"
+F 0x09BA 24
+D 0x09C1 0x09C7 texto_60 Texto 60: "este,"
+F 0x09C1 24
+D 0x09C7 0x09D0 texto_61 Texto 61: "Ninguna"
+F 0x09C7 24
+D 0x09D0 0x09EB texto_62 Texto 62: "No veo nada en especial./"
+F 0x09D0 24
+D 0x09EB 0x0A0F texto_63 Texto 63: "El Templo Cobra esta en direccion"
+F 0x09EB 24
+D 0x0A0F 0x0A29 texto_64 Texto 64: "La puerta esta cerrada./"
+F 0x0A0F 24
+D 0x0A29 0x0A4F texto_65 Texto 65: "No puedes avanzar en esa direccion./"
+F 0x0A29 24
+D 0x0A4F 0x0A75 texto_66 Texto 66: "La puerta se cierra a tus espaldas./"
+F 0x0A4F 24
+D 0x0A75 0x0A7D texto_67 Texto 67: "LLevas"
+F 0x0A75 24
+D 0x0A7D 0x0A94 texto_68 Texto 68: "Ves algo en el suelo./"
+F 0x0A7D 24
+D 0x0A94 0x0AB8 texto_69 Texto 69: "Teclado o Joystick Kempston (T/J)?/"
+F 0x0A94 24
+D 0x0AB8 0x0AC9 texto_70 Texto 70: "No llevas nada"
+F 0x0AB8 24
+D 0x0AC9 0x0ACD texto_71 Texto 71: "nor"
+F 0x0AC9 24
+D 0x0ACD 0x0AD0 texto_72 Texto 72: "te"
+F 0x0ACD 24
+D 0x0AD0 0x0AD4 texto_73 Texto 73: "<./"
+F 0x0AD0 24
+D 0x0AD4 0x0AD7 texto_74 Texto 74: "/"
+F 0x0AD4 24
+D 0x0AD7 0x0ADA texto_75 Texto 75: "./"
+F 0x0AD7 24
+D 0x0ADA 0x0AE6 texto_76 Texto 76: "Has cogido"
+F 0x0ADA 24
+D 0x0AE6 0x0B00 texto_77 Texto 77: "Hay un mensaje para ti./"
+F 0x0AE6 24
+D 0x0B00 0x0B36 texto_78 Texto 78: "Elimina al Principe Cobra con la copa,no resistira./"
+F 0x0B00 24
+D 0x0B36 0x0B5C texto_79 Texto 79: "Con el silex venceras al Hechicero./"
+F 0x0B36 24
+D 0x0B5C 0x0B7F texto_80 Texto 80: "Una sorpresa te espera al oeste./"
+F 0x0B5C 24
+D 0x0B7F 0x0B9E texto_81 Texto 81: "No vayas al norte o moriras./"
+F 0x0B7F 24
+D 0x0B9E 0x0BD8 texto_82 Texto 82: "El Principe Cobra es invencible,solo el silex lo matara./"
+F 0x0B9E 24
+D 0x0BD8 0x0BF3 texto_83 Texto 83: "Busca el reloj de arena./"
+F 0x0BD8 24
+D 0x0BF3 0x0C3C texto_84 Texto 84: "El reloj de arena me ha servido para con-seguir la llave.Ahora cogela./"
+F 0x0BF3 24
+D 0x0C3C 0x0C67 texto_85 Texto 85: "Gurka te ha quitado la llave y ha huido./"
+F 0x0C3C 24
+D 0x0C67 0x0C82 texto_86 Texto 86: "Has recuperado la llave./"
+F 0x0C67 24
+D 0x0C82 0x0C8E texto_87 Texto 87: "Aqui esta"
+F 0x0C82 24
+D 0x0C8E 0x0CA4 texto_88 Texto 88: "Servax,el enano verde"
+F 0x0C8E 24
+D 0x0CA4 0x0CBD texto_89 Texto 89: "Sivilix,el enano purpura"
+F 0x0CA4 24
+D 0x0CBD 0x0CD9 texto_90 Texto 90: "Wambel,sen~or de las lluvias"
+F 0x0CBD 24
+D 0x0CD9 0x0CEE texto_91 Texto 91: "Graudler,el filosofo"
+F 0x0CD9 24
+D 0x0CEE 0x0D03 texto_92 Texto 92: "Dragora,la hechicera"
+F 0x0CEE 24
+D 0x0D03 0x0D14 texto_93 Texto 93: "Gurka,el barbaro"
+F 0x0D03 24
+D 0x0D14 0x0D23 texto_94 Texto 94: "Servax dice:/"
+F 0x0D14 24
+D 0x0D23 0x0D33 texto_95 Texto 95: "Sivilix dice:/"
+F 0x0D23 24
+D 0x0D33 0x0D42 texto_96 Texto 96: "Wambel dice:/"
+F 0x0D33 24
+D 0x0D42 0x0D53 texto_97 Texto 97: "Graudler dice:/"
+F 0x0D42 24
+D 0x0D53 0x0D63 texto_98 Texto 98: "Dragora dice:/"
+F 0x0D53 24
+D 0x0D63 0x0D71 texto_99 Texto 99: "Gurka dice:/"
+F 0x0D63 24
+D 0x0D71 0x0DD9 texto_100 Texto 100: "El poder del Principe Cobra es inmenso,tu fuerza mistica te ayudara a encontrar la forma de vencerle./"
+F 0x0D71 24
+D 0x0DD9 0x0DE8 texto_101 Texto 101: "Has matado a"
+F 0x0DD9 24
+D 0x0DE8 0x0E01 texto_102 Texto 102: "La maldicion del enano"
+F 0x0DE8 24
+D 0x0E01 0x0E07 texto_103 Texto 103: "verde"
+F 0x0E01 24
+D 0x0E07 0x0E0F texto_104 Texto 104: "purpura"
+F 0x0E07 24
+D 0x0E0F 0x0E1F texto_105 Texto 105: "cae sobre ti./"
+F 0x0E0F 24
+D 0x0E1F 0x0E3E texto_106 Texto 106: "ira para entrar en el Templo./"
+F 0x0E1F 24
+D 0x0E3E 0x0E3F fin_de_los_textos El 0xFF que cierra el ultimo
+B 0x0E3F La voz (0xCDD3): un sonido por letra. Cada sonido son las veces que se repite, cuantas parejas tiene (dos bytes) y las parejas:
+B 0x0E3F vueltas con el altavoz arriba y vueltas con el altavoz abajo (un 0 abajo son 256).
+B 0x0E3F Las cuentas de parejas de D, H, K, S, T, F y G no casan del todo con donde empieza el sonido siguiente: unas se quedan cortas y otras
+B 0x0E3F leen los primeros bytes del que viene detras.
+D 0x0E3F 0x0E73 sonidos_de_las_letras Donde esta el sonido de cada letra, de la A a la Z. La C y la Z comparten el suyo, igual que la K y la Q, y la H (la che) y la X
+F 0x0E3F w4
+D 0x0E73 0x0E84 sonido_A La A: 7 parejas, 13 veces
+F 0x0E73 3,16
+D 0x0E84 0x0E8D sonido_O La O: 3 parejas, 14 veces
+F 0x0E84 3,16
+D 0x0E8D 0x0EF4 sonido_S La S: 50 parejas, 10 veces
+F 0x0E8D 3,16
+D 0x0EF4 0x0EFE sobra_0EF4 10 bytes entre dos sonidos que la voz no llega a leer
+F 0x0EF4 16
+D 0x0EFE 0x0F17 sonido_E La E: 11 parejas, 13 veces
+F 0x0EFE 3,16
+D 0x0F17 0x0F28 sonido_I La I: 7 parejas, 13 veces
+F 0x0F17 3,16
+D 0x0F28 0x0F2F sonido_U La U: 2 parejas, 18 veces
+F 0x0F28 3,16
+D 0x0F2F 0x0F72 sonido_P La P: 32 parejas, 1 vez
+F 0x0F2F 3,16
+D 0x0F72 0x0F97 sonido_B La B: 17 parejas, 1 vez
+F 0x0F72 3,16
+D 0x0F97 0x0FA0 sonido_W La W: 3 parejas, 9 veces
+F 0x0F97 3,16
+D 0x0FA0 0x0FCD sonido_R La R: 21 parejas, 1 vez
+F 0x0FA0 3,16
+D 0x0FCD 0x1060 sonido_N La N: 72 parejas, 1 vez
+F 0x0FCD 3,16
+D 0x1060 0x1093 sonido_M La M: 24 parejas, 6 veces
+F 0x1060 3,16
+D 0x1093 0x10E4 sonido_KQ La k (C, K y Q): 44 parejas, 1 vez; se lee hasta 0x10ED, dentro del sonido siguiente
+F 0x1093 3,16
+D 0x10E4 0x1169 sonido_V La V: 65 parejas, 1 vez
+F 0x10E4 3,16
+D 0x1169 0x116C sobra_1169 3 bytes entre dos sonidos que la voz no llega a leer
+F 0x1169 16
+D 0x116C 0x11C5 sonido_D La D: 43 parejas, 1 vez
+F 0x116C 3,16
+D 0x11C5 0x128A sonido_CZ La z (C delante de E o I, y Z): 97 parejas, 2 veces
+F 0x11C5 3,16
+D 0x128A 0x129B sonido_Y La y (tambien LL): 7 parejas, 9 veces
+F 0x128A 3,16
+D 0x129B 0x140E sonido_HX La che (H detras de C, y X): 186 parejas, 1 vez; se lee hasta 0x1411, dentro del sonido siguiente
+F 0x129B 3,16
+D 0x140E 0x1493 sonido_T La T: 65 parejas, 1 vez
+F 0x140E 3,16
+D 0x1493 0x1548 sonido_F La F: 90 parejas, 1 vez; se lee hasta 0x1549, dentro del sonido siguiente
+F 0x1493 3,16
+D 0x1548 0x15B7 sonido_L La L: 54 parejas, 1 vez
+F 0x1548 3,16
+D 0x15B7 0x15D6 sonido_G La G: 14 parejas, 1 vez
+F 0x15B7 3,16
+D 0x15D6 0x15D8 sobra_15D6 2 bytes entre dos sonidos que la voz no llega a leer
+F 0x15D6 16
+D 0x15D8 0x163F sonido_J La J: 50 parejas, 7 veces
+F 0x15D8 3,16
+D 0x163F 0x16F1 sonidos_sobrantes Restos: 158 bytes que parecen parejas de sonidos, sin nadie que los nombre, y 24 ceros
+F 0x163F 16
+D 0x16F1 0x170A repartos Donde empiezan la copa, el reloj, el silex y la espada. El azar elige uno de los 22 repartos, y cada reparto son cuatro bytes seguidos a partir del suyo (0xD728)
+F 0x16F1 25
+D 0x170A 0x174E localidades Las 68 localidades, un byte cada una: bit 7, norte; 6, sur; 5, oeste; 4, este; y en los bits 0 a 2, el objeto que hay (se reescriben en cada partida). Las 56 primeras son un plano de 7 de ancho; las otras doce, dos casas de 2 de ancho
+F 0x170A 7
+D 0x174E 0x1AED musica_sobrante 927 bytes que nadie lee: listas de notas y de marcas (0x29, 0x40, 0xB4, 0xEC) para un reproductor de musica que ya no esta. De aquel quedan los punteros a este sitio en 0xD03F
+F 0x174E 16
+B 0x1AED Los 52 dibujos, seguidos y sin indice: para llegar a uno se saltan los de delante (0xCF0E). Ancho en casillas, alto en puntos,
+B 0x1AED los puntos linea a linea y, detras, un atributo de Spectrum por casilla: tinta en los bits 0 a 2, papel en los 3 a 5 y brillo en el 6.
+D 0x1AED 0x1CA7 dibujo_1_titulo Dibujo 1. El titulo, con la firma L.M.R.: 11 casillas por 40 puntos
+F 0x1AED 2,11
+D 0x1CA7 0x1CDE dibujo_1_colores Los 55 atributos del dibujo 1
+F 0x1CA7 11
+D 0x1CDE 0x1E98 dibujo_2_valle Dibujo 2. El valle de Hyrga (localidad 49): 11 casillas por 40 puntos
+F 0x1CDE 2,11
+D 0x1E98 0x1ECF dibujo_2_colores Los 55 atributos del dibujo 2
+F 0x1E98 11
+D 0x1ECF 0x1FD9 dibujo_3_desierto Dibujo 3. El desierto de Vendha (localidad 55): 11 casillas por 24 puntos
+F 0x1ECF 2,11
+D 0x1FD9 0x1FFA dibujo_3_colores Los 33 atributos del dibujo 3
+F 0x1FD9 11
+D 0x1FFA 0x21B4 dibujo_4_ciudad Dibujo 4. La ciudad amurallada de Greystone (localidad 52): 11 casillas por 40 puntos
+F 0x1FFA 2,11
+D 0x21B4 0x21EB dibujo_4_colores Los 55 atributos del dibujo 4
+F 0x21B4 11
+D 0x21EB 0x234D dibujo_5_montanas Dibujo 5. La cordillera (35 a 40, 42, 44 y 45): 11 casillas por 32 puntos
+F 0x21EB 2,11
+D 0x234D 0x2379 dibujo_5_colores Los 44 atributos del dibujo 5
+F 0x234D 11
+D 0x2379 0x242B dibujo_6_dunas Dibujo 6. Las dunas (41, 46, 48 y 53): 11 casillas por 16 puntos
+F 0x2379 2,11
+D 0x242B 0x2441 dibujo_6_colores Los 22 atributos del dibujo 6
+F 0x242B 11
+D 0x2441 0x25FB dibujo_7_pasillo Dibujo 7. Un corredor del laberinto; se usa tambien con otros colores (0xD3EC): 11 casillas por 40 puntos
+F 0x2441 2,11
+D 0x25FB 0x2632 dibujo_7_colores Los 55 atributos del dibujo 7
+F 0x25FB 11
+D 0x2632 0x27EC dibujo_8_caverna Dibujo 8. Una caverna: 11 casillas por 40 puntos
+F 0x2632 2,11
+D 0x27EC 0x2823 dibujo_8_colores Los 55 atributos del dibujo 8
+F 0x27EC 11
+D 0x2823 0x293D dibujo_9_principe_cobra Dibujo 9. El Principe Cobra: 7 casillas por 40 puntos
+F 0x2823 2,7
+D 0x293D 0x2960 dibujo_9_colores Los 35 atributos del dibujo 9
+F 0x293D 7
+D 0x2960 0x2B1A dibujo_10_dragon Dibujo 10. El dragon del Templo Cobra y el del castillo: 11 casillas por 40 puntos
+F 0x2960 2,11
+D 0x2B1A 0x2B51 dibujo_10_colores Los 55 atributos del dibujo 10
+F 0x2B1A 11
+D 0x2B51 0x2D0B dibujo_11_hechicero Dibujo 11. El Hechicero del Templo: 11 casillas por 40 puntos
+F 0x2B51 2,11
+D 0x2D0B 0x2D42 dibujo_11_colores Los 55 atributos del dibujo 11
+F 0x2D0B 11
+D 0x2D42 0x2EA4 dibujo_12_templo_magico Dibujo 12. El Templo Magico (localidad 20): 11 casillas por 32 puntos
+F 0x2D42 2,11
+D 0x2EA4 0x2ED0 dibujo_12_colores Los 44 atributos del dibujo 12
+F 0x2EA4 11
+D 0x2ED0 0x303A dibujo_13_castillo Dibujo 13. El Castillo de Glouster (localidad 17): 9 casillas por 40 puntos
+F 0x2ED0 2,9
+D 0x303A 0x3067 dibujo_13_colores Los 45 atributos del dibujo 13
+F 0x303A 9
+D 0x3067 0x3221 dibujo_14_arca Dibujo 14. El Arca de la Cobra (localidad 3): 11 casillas por 40 puntos
+F 0x3067 2,11
+D 0x3221 0x3258 dibujo_14_colores Los 55 atributos del dibujo 14
+F 0x3221 11
+D 0x3258 0x3412 dibujo_15_puerta Dibujo 15. La puerta del Templo Cobra (localidad 10): 11 casillas por 40 puntos
+F 0x3258 2,11
+D 0x3412 0x3449 dibujo_15_colores Los 55 atributos del dibujo 15
+F 0x3412 11
+D 0x3449 0x34EB dibujo_16_hueco_de_la_puerta Dibujo 16. El hueco de la misma puerta, abierta: 4 casillas por 40 puntos
+F 0x3449 2,4
+D 0x34EB 0x34FF dibujo_16_colores Los 20 atributos del dibujo 16
+F 0x34EB 4
+D 0x34FF 0x35F1 dibujo_17_copa Dibujo 17. La copa de oro, de cerca: 6 casillas por 40 puntos
+F 0x34FF 2,6
+D 0x35F1 0x360F dibujo_17_colores Los 30 atributos del dibujo 17
+F 0x35F1 6
+D 0x360F 0x36B1 dibujo_18_reloj Dibujo 18. El reloj de arena, de cerca: 4 casillas por 40 puntos
+F 0x360F 2,4
+D 0x36B1 0x36C5 dibujo_18_colores Los 20 atributos del dibujo 18
+F 0x36B1 4
+D 0x36C5 0x37CF dibujo_19_silex Dibujo 19. El silex, de cerca: 11 casillas por 24 puntos
+F 0x36C5 2,11
+D 0x37CF 0x37F0 dibujo_19_colores Los 33 atributos del dibujo 19
+F 0x37CF 11
+D 0x37F0 0x389A dibujo_20_llave Dibujo 20. La llave, de cerca: 7 casillas por 24 puntos
+F 0x37F0 2,7
+D 0x389A 0x38AF dibujo_20_colores Los 21 atributos del dibujo 20
+F 0x389A 7
+D 0x38AF 0x39B1 dibujo_21_balsa Dibujo 21. La balsa, de cerca: 8 casillas por 32 puntos
+F 0x38AF 2,8
+D 0x39B1 0x39D1 dibujo_21_colores Los 32 atributos del dibujo 21
+F 0x39B1 8
+D 0x39D1 0x3AD3 dibujo_22_espada Dibujo 22. La espada, de cerca: 8 casillas por 32 puntos
+F 0x39D1 2,8
+D 0x3AD3 0x3AF3 dibujo_22_colores Los 32 atributos del dibujo 22
+F 0x3AD3 8
+D 0x3AF3 0x3C15 dibujo_23_icono_rumbos Dibujo 23. Los iconos 1 a 4: las flechas de oeste, norte, sur y este: 12 casillas por 24 puntos
+F 0x3AF3 2,12
+D 0x3C15 0x3C39 dibujo_23_colores Los 36 atributos del dibujo 23
+F 0x3C15 12
+D 0x3C39 0x3C83 dibujo_24_icono_mirar Dibujo 24. El icono 5, la lupa: mirar: 3 casillas por 24 puntos
+F 0x3C39 2,3
+D 0x3C83 0x3C8C dibujo_24_colores Los 9 atributos del dibujo 24
+F 0x3C83 3
+D 0x3C8C 0x3CD6 dibujo_25_icono_cassette Dibujo 25. El icono 6: cargar y guardar: 3 casillas por 24 puntos
+F 0x3C8C 2,3
+D 0x3CD6 0x3CDF dibujo_25_colores Los 9 atributos del dibujo 25
+F 0x3CD6 3
+D 0x3CDF 0x3D29 dibujo_26_icono_terminar Dibujo 26. El icono 7: STOP: 3 casillas por 24 puntos
+F 0x3CDF 2,3
+D 0x3D29 0x3D32 dibujo_26_colores Los 9 atributos del dibujo 26
+F 0x3D29 3
+D 0x3D32 0x3E0C dibujo_27_icono_manos Dibujo 27. Los iconos 8, 9 y 10: coger, consultar (el fuego) y usar: 9 casillas por 24 puntos
+F 0x3D32 2,9
+D 0x3E0C 0x3E27 dibujo_27_colores Los 27 atributos del dibujo 27
+F 0x3E0C 9
+D 0x3E27 0x3E71 dibujo_28_icono_brujula Dibujo 28. El icono 11: la situacion: 3 casillas por 24 puntos
+F 0x3E27 2,3
+D 0x3E71 0x3E7A dibujo_28_colores Los 9 atributos del dibujo 28
+F 0x3E71 3
+D 0x3E7A 0x3EC4 dibujo_29_icono_entrar Dibujo 29. El icono 12: entrar: 3 casillas por 24 puntos
+F 0x3E7A 2,3
+D 0x3EC4 0x3ECD dibujo_29_colores Los 9 atributos del dibujo 29
+F 0x3EC4 3
+D 0x3ECD 0x3F17 dibujo_30_icono_salir Dibujo 30. El icono 13: salir: 3 casillas por 24 puntos
+F 0x3ECD 2,3
+D 0x3F17 0x3F20 dibujo_30_colores Los 9 atributos del dibujo 30
+F 0x3F17 3
+D 0x3F20 0x3F6A dibujo_31_icono_voz Dibujo 31. El icono 14, la oreja: la voz: 3 casillas por 24 puntos
+F 0x3F20 2,3
+D 0x3F6A 0x3F73 dibujo_31_colores Los 9 atributos del dibujo 31
+F 0x3F6A 3
+D 0x3F73 0x3FBD dibujo_32_opcion_load Dibujo 32. Opcion LOAD: cargar: 3 casillas por 24 puntos
+F 0x3F73 2,3
+D 0x3FBD 0x3FC6 dibujo_32_colores Los 9 atributos del dibujo 32
+F 0x3FBD 3
+D 0x3FC6 0x4010 dibujo_33_opcion_save Dibujo 33. Opcion SAVE: guardar: 3 casillas por 24 puntos
+F 0x3FC6 2,3
+D 0x4010 0x4019 dibujo_33_colores Los 9 atributos del dibujo 33
+F 0x4010 3
+D 0x4019 0x4063 dibujo_34_opcion_abort Dibujo 34. Opcion ABORT: terminar: 3 casillas por 24 puntos
+F 0x4019 2,3
+D 0x4063 0x406C dibujo_34_colores Los 9 atributos del dibujo 34
+F 0x4063 3
+D 0x406C 0x40B6 dibujo_35_opcion_volver Dibujo 35. Opcion VOLVER: seguir jugando: 3 casillas por 24 puntos
+F 0x406C 2,3
+D 0x40B6 0x40BF dibujo_35_colores Los 9 atributos del dibujo 35
+F 0x40B6 3
+D 0x40BF 0x4109 dibujo_36_opcion_disco Dibujo 36. Opcion DISCO: 3 casillas por 24 puntos
+F 0x40BF 2,3
+D 0x4109 0x4112 dibujo_36_colores Los 9 atributos del dibujo 36
+F 0x4109 3
+D 0x4112 0x415C dibujo_37_opcion_cinta Dibujo 37. Opcion CINTA: 3 casillas por 24 puntos
+F 0x4112 2,3
+D 0x415C 0x4165 dibujo_37_colores Los 9 atributos del dibujo 37
+F 0x415C 3
+D 0x4165 0x426F dibujo_38_mar Dibujo 38. El mar: 11 casillas por 24 puntos
+F 0x4165 2,11
+D 0x426F 0x4290 dibujo_38_colores Los 33 atributos del dibujo 38
+F 0x426F 11
+D 0x4290 0x439A dibujo_39_mar_embravecido Dibujo 39. El mar embravecido: 11 casillas por 24 puntos
+F 0x4290 2,11
+D 0x439A 0x43BB dibujo_39_colores Los 33 atributos del dibujo 39
+F 0x439A 11
+D 0x43BB 0x443D dibujo_40_nube Dibujo 40. Una nube: 8 casillas por 16 puntos
+F 0x43BB 2,8
+D 0x443D 0x444D dibujo_40_colores Los 16 atributos del dibujo 40
+F 0x443D 8
+D 0x444D 0x4497 dibujo_41_objeto_copa Dibujo 41. La copa, en lo que se lleva: 3 casillas por 24 puntos
+F 0x444D 2,3
+D 0x4497 0x44A0 dibujo_41_colores Los 9 atributos del dibujo 41
+F 0x4497 3
+D 0x44A0 0x44EA dibujo_42_objeto_reloj Dibujo 42. El reloj de arena, en lo que se lleva: 3 casillas por 24 puntos
+F 0x44A0 2,3
+D 0x44EA 0x44F3 dibujo_42_colores Los 9 atributos del dibujo 42
+F 0x44EA 3
+D 0x44F3 0x453D dibujo_43_objeto_silex Dibujo 43. El silex, en lo que se lleva: 3 casillas por 24 puntos
+F 0x44F3 2,3
+D 0x453D 0x4546 dibujo_43_colores Los 9 atributos del dibujo 43
+F 0x453D 3
+D 0x4546 0x4590 dibujo_44_objeto_llave Dibujo 44. La llave, en lo que se lleva: 3 casillas por 24 puntos
+F 0x4546 2,3
+D 0x4590 0x4599 dibujo_44_colores Los 9 atributos del dibujo 44
+F 0x4590 3
+D 0x4599 0x45E3 dibujo_45_objeto_espada Dibujo 45. La espada, en lo que se lleva: 3 casillas por 24 puntos
+F 0x4599 2,3
+D 0x45E3 0x45EC dibujo_45_colores Los 9 atributos del dibujo 45
+F 0x45E3 3
+D 0x45EC 0x4636 dibujo_46_objeto_balsa Dibujo 46. La balsa, en lo que se lleva: 3 casillas por 24 puntos
+F 0x45EC 2,3
+D 0x4636 0x463F dibujo_46_colores Los 9 atributos del dibujo 46
+F 0x4636 3
+D 0x463F 0x46E1 dibujo_47_wambel Dibujo 47. Wambel, señor de las lluvias: 4 casillas por 40 puntos
+F 0x463F 2,4
+D 0x46E1 0x46F5 dibujo_47_colores Los 20 atributos del dibujo 47
+F 0x46E1 4
+D 0x46F5 0x47BF dibujo_48_graudler Dibujo 48. Graudler, el filosofo: 5 casillas por 40 puntos
+F 0x46F5 2,5
+D 0x47BF 0x47D8 dibujo_48_colores Los 25 atributos del dibujo 48
+F 0x47BF 5
+D 0x47D8 0x48F2 dibujo_49_gurka Dibujo 49. Gurka, el barbaro: 7 casillas por 40 puntos
+F 0x47D8 2,7
+D 0x48F2 0x4915 dibujo_49_colores Los 35 atributos del dibujo 49
+F 0x48F2 7
+D 0x4915 0x4A07 dibujo_50_dragora Dibujo 50. Dragora, la hechicera: 6 casillas por 40 puntos
+F 0x4915 2,6
+D 0x4A07 0x4A25 dibujo_50_colores Los 30 atributos del dibujo 50
+F 0x4A07 6
+D 0x4A25 0x4AC7 dibujo_51_servax Dibujo 51. Servax, el enano verde: 4 casillas por 40 puntos
+F 0x4A25 2,4
+D 0x4AC7 0x4ADB dibujo_51_colores Los 20 atributos del dibujo 51
+F 0x4AC7 4
+D 0x4ADB 0x4B7D dibujo_52_sivilix Dibujo 52. Sivilix, el enano purpura: 4 casillas por 40 puntos
+F 0x4ADB 2,4
+D 0x4B7D 0x4B91 dibujo_52_colores Los 20 atributos del dibujo 52
+F 0x4B7D 4
+B 0x4B91 Que se pinta en cada localidad (0xD39A). Cada una empieza con un 0xFF. Con el bit 7 en el primer byte, es igual que otra. Si no,
+B 0x4B91 un atributo de fondo y las piezas: columna, fila y numero de dibujo, siempre al doble. Un byte con el bit 7 detras de una pieza
+B 0x4B91 cambia los colores (0xD3EC). De la 68 en adelante no son localidades: objetos, personajes y lo que pasa.
+D 0x4B91 0x4CB0 escenas Las 84 escenas, de la 0 a la 83, y el 0xFF que cierra la ultima
+F 0x4B91 16
+D 0x4CB0 0x4CF0 piezas_del_marco Las ocho piezas del marco: esquina, borde, esquina, izquierda, derecha, esquina, borde y esquina
+F 0x4CB0 8
+D 0x4CF0 0x4D00 flecha La flecha que mueve el jugador: ocho parejas de lo que se respeta del fondo y lo que se pone encima
+F 0x4CF0 2
+D 0x4D00 0x5000 letras Las 96 letras, del codigo 0x20 al 0x7F, de 6 x 8 puntos. Como en el Spectrum, la libra va en el 0x60, la flecha en el 0x5E y el copyright en el 0x7F; la enie ocupa la arroba
+F 0x4D00 8

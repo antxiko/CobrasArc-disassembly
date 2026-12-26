@@ -1,0 +1,78 @@
+B 0x8800 La pantalla de carga: una pantalla de Spectrum tal cual, 6144 bytes de puntos y 768 de colores, que se copia a 0x4000
+B 0x8800 (su direccion en el Spectrum) y desde alli se pasa al VDP cambiando el orden de los bytes y los colores.
+L 0x8800 pinta_pantalla_de_carga
+C 0x8801 RAM en las cuatro paginas: la encontro SEGM
+C 0x8806 La pantalla, como la ha dejado la cinta
+C 0x8809 0x4000, donde empieza la pantalla en un Spectrum
+C 0x880C 6912 bytes, lo que ocupa
+C 0x8811 De donde se lee ...
+C 0x8814 ... y a que punto de la pantalla corresponde: aqui es la misma direccion
+C 0x8817 Los puntos
+C 0x881D Los colores, detras de los puntos
+C 0x8823 32 x 24 casillas
+C 0x8829 Vuelven la BIOS y el BASIC a las paginas 0 y 1
+B 0x8831 Pasa a la VRAM los BC bytes de HL, que en un Spectrum estarian en DE. Fuera de la pantalla (0x4000-0x5AFF) no hace nada.
+L 0x8831 de_Spectrum_a_VRAM
+C 0x8832 Antes de la pantalla
+C 0x8835 Despues de los colores
+C 0x8838 0x5800 en adelante son los colores
+C 0x883E El tercio de la pantalla. El 0x40 de la direccion del Spectrum hace de orden de escritura en el VDP
+C 0x8841 La casilla, por ocho ...
+C 0x8846 ... con lo que rebosa en el byte alto
+C 0x884B Y el resto en el bajo
+C 0x884D La direccion de la VRAM, a medias ...
+C 0x8850 ... y entera
+L 0x8852 una_casilla
+C 0x8853 Ocho lineas
+L 0x8855 una_linea
+C 0x8856 El VDP avanza solo
+C 0x8858 En el Spectrum la linea de abajo de la casilla esta 256 bytes mas alla; en la VRAM, en el byte siguiente
+C 0x8859 Un byte menos
+C 0x885E Quedan lineas de esta casilla
+L 0x8862 casilla_siguiente
+C 0x8862 256 casillas por tercio
+C 0x8866 El tercio de abajo
+C 0x8869 Se acabaron los puntos
+L 0x886D fin_de_los_puntos
+C 0x886D El HL que habia guardado una_casilla
+B 0x886F Los colores: por cada byte de atributos del Spectrum, ocho iguales en la VRAM. El brillo (bit 6) y el parpadeo (bit 7)
+B 0x886F se pierden.
+L 0x886F colores
+C 0x8870 La posicion dentro de los colores
+C 0x8874 Por ocho: ocho bytes de color por casilla
+C 0x887A La tabla de colores de SCREEN 2 (0x2000) y la orden de escribir (0x40)
+L 0x8880 un_color
+C 0x8880 El atributo: tinta en los bits 0 a 2, papel en los 3 a 5
+C 0x8881 HL y BC a salvo en los de reserva
+C 0x8888 El color del MSX que le toca, ya en la mitad alta
+C 0x888E El papel
+C 0x8896 Y su color, en la mitad baja
+C 0x889B Los dos en un byte
+C 0x889C Las ocho lineas de la casilla, iguales
+L 0x889E ocho_veces
+C 0x88A0 El VDP necesita un respiro entre byte y byte
+C 0x88A5 El siguiente atributo
+D 0x88AC 0x88B4 tinta_a_MSX Los ocho colores del Spectrum como tinta (mitad alta): negro 1, azul 4, rojo 6, magenta 13, verde 2, cian 7, amarillo 10, blanco 15
+F 0x88AC 8
+D 0x88B4 0x88BC papel_a_MSX Los mismos ocho como papel (mitad baja)
+F 0x88B4 8
+D 0x88BC 0x8900 restos 68 bytes que nadie usa: restos de codigo Z80 de otro programa, con direcciones 0x8036, 0x8067, 0x8080, 0x8088 y 0x88E6
+D 0x8900 0xA100 puntos_de_carga La pantalla de carga: 6144 bytes de puntos en el orden del Spectrum (tercios, y dentro de cada uno, linea a linea de las ocho casillas)
+F 0x8900 32
+D 0xA100 0xA400 colores_de_carga Sus 768 atributos de Spectrum, uno por casilla de 8 x 8
+F 0xA100 32
+D 0xA400 0xA402 sobra Dos bytes de mas detras de la pantalla: la rutina copia 0x1B00 justos
+C 0x8800 Se va a quedar sin BIOS
+C 0x880F A la RAM de la pagina 1
+C 0x8820 0x5800, los colores en un Spectrum
+C 0x8845 Hace falta dos veces: para el byte alto y para el bajo
+C 0x885C Eran los ultimos: fuera
+C 0x8863 Quedan casillas en este tercio
+C 0x8871 Fuera el 0x58 de la direccion del Spectrum
+C 0x887F HL vuelve a ser de donde se lee y DE la direccion
+C 0x888D El atributo otra vez
+C 0x889E Un byte de color por linea
+C 0x88A4 Vuelven HL y BC
+C 0x88A9 Quedan casillas
+C 0x8882 El atributo hace falta dos veces
+C 0x8883 La tinta

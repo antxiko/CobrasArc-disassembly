@@ -1,0 +1,100 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200d0000006d616b655453582076302e3862",
+   "info": "META TSX.RIPPER = makeTSX v0.8b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200d000000424c4f4144224341533a222c52",
+   "info": "META TSX.LOAD = BLOAD\"CAS:\",R"
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d4520202020202038000000436f627261277320417263202831393836292844696e616d696329284553295b215d5b424c4f4144274341532d272c525d5b76302e38625d",
+   "info": "META TOSEC.NAME = Cobra's Arc (1986)(Dinamic)(ES)[!][BLOAD'CAS-',R][v0.8b]"
+  },
+  {
+   "id": 50,
+   "head": "390009000b436f627261277320417263010744696e616d6963020744696e616d696303043139383604026573050467616d6506012d07012d08012d",
+   "info": "ARCHIVE 0x00=Cobra's Arc | 0x01=Dinamic | 0x02=Dinamic | 0x03=1986 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=-"
+  },
+  {
+   "id": 75,
+   "head": "6204d9020078b205d9022454",
+   "info": "KCS  pause=1122ms pilot=30720x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block04.raw"
+  },
+  {
+   "id": 75,
+   "head": "2705d902fb1db205d9022454",
+   "info": "KCS  pause=1319ms pilot=7675x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block05.raw"
+  },
+  {
+   "id": 75,
+   "head": "6104d902fd77b205d9022454",
+   "info": "KCS  pause=1121ms pilot=30717x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block06.raw"
+  },
+  {
+   "id": 75,
+   "head": "2e05d902fb1db205d9022454",
+   "info": "KCS  pause=1326ms pilot=7675x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block07.raw"
+  },
+  {
+   "id": 75,
+   "head": "6104d902fe77b205d9022454",
+   "info": "KCS  pause=1121ms pilot=30718x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block08.raw"
+  },
+  {
+   "id": 75,
+   "head": "2a05d902fc1db205d9022454",
+   "info": "KCS  pause=1322ms pilot=7676x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block09.raw"
+  },
+  {
+   "id": 75,
+   "head": "5f04d902fb77b205d9022454",
+   "info": "KCS  pause=1119ms pilot=30715x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block10.raw"
+  },
+  {
+   "id": 75,
+   "head": "1c05d902ff1db205d9022454",
+   "info": "KCS  pause=1308ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block11.raw"
+  },
+  {
+   "id": 75,
+   "head": "5c04d902ff77b205d9022454",
+   "info": "KCS  pause=1116ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block12.raw"
+  },
+  {
+   "id": 75,
+   "head": "1d05d902fb1db205d9022454",
+   "info": "KCS  pause=1309ms pilot=7675x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block13.raw"
+  },
+  {
+   "id": 75,
+   "head": "5d04d902fd77b205d9022454",
+   "info": "KCS  pause=1117ms pilot=30717x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block14.raw"
+  },
+  {
+   "id": 75,
+   "head": "0000d902fb1db205d9022454",
+   "info": "KCS  pause=0ms pilot=7675x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block15.raw"
+  }
+ ]
+}

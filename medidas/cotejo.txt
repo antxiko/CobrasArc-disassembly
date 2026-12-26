@@ -1,0 +1,2 @@
+3016 iconos probados en 146 situaciones de tres partidas
+3368 pantallas de 49152 puntos cotejadas, 0 puntos distintos, 0 fallos

@@ -1,0 +1,1276 @@
+# Cobra's Arc - notas de las rutinas en codigo maquina (fichero COD). El formato, en tools/mkasm.py
+B 0xCC00 Las rutinas del juego. El BASIC (src/juego.asm) decide que pasa; aqui se pinta, se escribe, se habla y se mueve la flecha.
+B 0xCC00 Todas se llaman con USR: el envoltorio (0xD835 en adelante) pone antes la RAM en las paginas 0 y 1, donde estan los
+B 0xCC00 textos, los dibujos y las letras (src/datos.asm), y al acabar devuelve la BIOS y el BASIC.
+B 0xCC00
+B 0xCC00 USR1: pinta el dibujo numero C en la columna y la fila de 0xCB00. Con el bit 7 puesto, al doble de tamano.
+L 0xCC00 usr1_pinta_dibujo
+C 0xCC00 El parametro del USR, en C
+C 0xCC03 L, la columna; H, la fila (POKE del BASIC en 0xCB00 y 0xCB01)
+B 0xCC06 Pinta el dibujo C (1 a 52) en la columna L, fila H. Cada dibujo lleva su ancho en casillas, su alto en puntos, los puntos
+B 0xCC06 por lineas y, detras, un atributo de Spectrum por casilla.
+L 0xCC06 pinta_dibujo
+C 0xCC06 El numero, con el bit 7 que pide el doble de tamano
+C 0xCC08 Guardado para despues, ya que ahora se quita ese bit
+C 0xCC0C De casilla a direccion de la VRAM, en DE
+C 0xCC0F El primer dibujo
+C 0xCC13 El 1 es el primero: no hay que saltarse ninguno
+C 0xCC14 Pasa por encima de los anteriores
+C 0xCC17 Ancho en casillas ...
+C 0xCC19 ... y alto en puntos
+C 0xCC1B Otra vez el numero
+C 0xCC1D Al doble
+L 0xCC21 una_linea
+C 0xCC21 Las lineas que quedan (B) y el ancho (C)
+C 0xCC23 Tantos bytes como casillas de ancho
+L 0xCC24 un_byte
+C 0xCC25 Direccion de escritura en el VDP
+C 0xCC28 Dos ex que se anulan: un respiro para el VDP
+C 0xCC2A Ocho puntos
+C 0xCC2D La casilla de la derecha: ocho bytes mas alla
+C 0xCC34 La linea de abajo
+C 0xCC39 La direccion y el tamano del principio
+C 0xCC3C Los colores: la misma casilla, en 0x2000
+C 0xCC40 El alto en casillas
+L 0xCC43 una_fila_de_colores
+L 0xCC46 un_color
+C 0xCC46 Un atributo del Spectrum ...
+C 0xCC47 ... a las ocho lineas de la casilla, con su color del MSX
+C 0xCC52 Una fila mas abajo
+B 0xCC58 El mismo dibujo al doble: cada punto son cuatro y cada atributo, cuatro casillas.
+L 0xCC58 doble_una_linea
+L 0xCC5B doble_un_byte
+C 0xCC5E Ocho puntos ...
+C 0xCC5F ... por dos caminos: A los da una vez y C otra
+C 0xCC62 HL, los dieciseis que salen
+L 0xCC65 dobla_un_punto
+C 0xCC65 El punto, desde A ...
+C 0xCC66 ... entra en HL ...
+C 0xCC6A ... y otra vez el mismo, desde C
+C 0xCC72 La linea de debajo, que va igual
+C 0xCC75 HL, la direccion; DE, los dieciseis puntos
+C 0xCC76 Los ocho de la izquierda
+C 0xCC7A La casilla de la derecha
+C 0xCC7D Los otros ocho
+C 0xCC81 Y lo mismo en la linea de arriba
+C 0xCC90 DE se queda en la casilla siguiente
+C 0xCC98 Dos lineas mas abajo
+C 0xCCA3 Los colores, igual que al tamano normal
+L 0xCCAA doble_una_fila_de_colores
+L 0xCCAD doble_un_color
+C 0xCCB0 Primero la casilla de debajo
+C 0xCCB3 Convierte el atributo y la pinta
+C 0xCCB9 La de su derecha, con el color ya convertido
+C 0xCCBC Y las dos de arriba
+C 0xCCC6 Dos casillas mas alla
+C 0xCCCE Dos filas mas abajo
+B 0xCCD8 USR2: escribe el texto numero C (0 a 106) y, si la voz esta puesta, lo dice.
+L 0xCCD8 usr2_escribe_texto
+C 0xCCD8 El numero de texto
+L 0xCCDB escribe_texto
+C 0xCCDB Los textos: cada uno empieza con un 0xFF
+C 0xCCDE Busca el 0xFF numero C
+C 0xCCE1 La primera letra
+C 0xCCE2 Se guarda para decirlo despues
+L 0xCCE3 otra_letra
+C 0xCCE4 El 0xFF del texto siguiente es el final de este
+C 0xCCE9 La voz: 1, puesta
+C 0xCCED Callado
+C 0xCCEE 200 letras como mucho
+C 0xCCF1 Y lo dice
+L 0xCCF4 escribe_y_sigue
+B 0xCCFA USR3: escribe una sola letra. Asi escribe el BASIC las cifras de la puntuacion (linea 9000).
+L 0xCCFA usr3_escribe_letra
+B 0xCCFE Escribe la letra A en la posicion de 0xD0B1 (x en puntos, y en puntos). Las letras son de 6 x 8 puntos y se ponen punto a
+B 0xCCFE punto: se leen los ocho que habia, se cambia el que toca y se vuelven a escribir. Codigos: 8, un paso atras; los demas por
+B 0xCCFE debajo de 0x20, linea nueva.
+L 0xCCFE escribe_letra
+C 0xCD02 De 0x20 en adelante es una letra
+C 0xCD06 El 8 retrocede ...
+C 0xCD08 ... y todos los demas cambian de linea
+C 0xCD0B La posicion
+C 0xCD0F Seis puntos a la izquierda
+C 0xCD13 Se ha salido por la izquierda ...
+C 0xCD14 ... y baja ocho lineas, si no pasa de 0x48
+L 0xCD1B al_principio
+C 0xCD1B x = 0
+L 0xCD1C guarda_x
+L 0xCD20 es_letra
+C 0xCD20 El juego de letras: la del codigo 0x20 esta en 0x4D00
+C 0xCD26 Ocho bytes por letra
+C 0xCD2A Se compensa con el inc que abre el bucle
+C 0xCD2B B, la linea de la letra: de 0 a 7
+L 0xCD2D una_linea_de_letra
+C 0xCD2E Sus ocho puntos ...
+C 0xCD2F ... a la A de reserva
+C 0xCD31 Solo se usan los seis de la izquierda
+L 0xCD34 un_punto
+C 0xCD35 El punto que toca, en el acarreo de reserva
+C 0xCD37 x de la letra ...
+C 0xCD3C ... mas el punto: de 0 a 5
+C 0xCD3F y
+C 0xCD42 0x68 es la marca de linea nueva (0xCDC2)
+C 0xCD44 Si no, ya esta en la ultima linea
+C 0xCD49 Sube el texto: de la fila 13 ...
+C 0xCD4C ... a la 12, y luego de la 14 a la 13
+C 0xCD4F Dos filas
+L 0xCD51 sube_una_fila
+C 0xCD54 256 bytes: las 32 casillas de una fila
+C 0xCD5D Una fila mas abajo, el origen y el destino
+C 0xCD67 La fila 14, limpia
+C 0xCD74 Y a escribir en ella: y = 0x70
+L 0xCD79 pinta_punto
+C 0xCD79 La linea de la letra, mas y
+C 0xCD7A Por debajo de la fila 21 no se pinta
+C 0xCD7F De x, y a direccion, y en A el punto dentro del byte
+C 0xCD84 Un bit a 1 ...
+L 0xCD86 al_sitio
+C 0xCD86 ... que da la vuelta hasta su sitio
+C 0xCD8A El punto de la letra, que estaba en el acarreo de reserva
+C 0xCD8E Es de papel
+C 0xCD90 Lee los ocho puntos que hay
+C 0xCD97 Y enciende el suyo
+L 0xCD9A punto_de_papel
+C 0xCD9B Todos los bits menos el suyo
+C 0xCD9D Lee los ocho puntos que hay
+C 0xCDA4 Y apaga el suyo
+C 0xCDA5 Salta a la instruccion siguiente
+L 0xCDA7 deja_el_byte
+L 0xCDAA siguiente_punto
+C 0xCDAB Seis puntos
+C 0xCDB0 Ocho lineas
+C 0xCDB6 La posicion siguiente: seis puntos a la derecha
+C 0xCDBD Caben 42 letras: 252 puntos
+L 0xCDC1 linea_nueva
+C 0xCDC5 x = 0
+C 0xCDC8 y = 0x68: la marca con la que la proxima letra sube el texto (0xCD42)
+L 0xCDCB guarda_posicion
+B 0xCDD3 La voz. Lee en alto, letra a letra, el texto de HL (BC letras como mucho) con las interrupciones cortadas. Cada letra es
+B 0xCDD3 un sonido de la tabla de 0x0E3F; unas pocas reglas arreglan las parejas del castellano: CH, QU, LL, CE y CI.
+B 0xCDD3 Las cifras, los signos y los espacios no suenan ni hacen pausa.
+L 0xCDD3 dice_texto
+L 0xCDD4 dice_letra
+C 0xCDD5 No sirve de nada: el bit siguiente cambia el resultado
+C 0xCDD7 El 0xFF del final
+C 0xCDDC Antes de la A
+C 0xCDE0 Despues de la z
+C 0xCDE4 Mayuscula
+C 0xCDE8 Entre la Z y la a
+C 0xCDEC La minuscula suena igual
+L 0xCDEE letra_mayuscula
+C 0xCDEF Una H ...
+C 0xCDF3 ... mira la letra de antes
+C 0xCDF6 CH: aqui suena la che, detras de la K que ya ha puesto la C (0xCE3D)
+C 0xCDFE Sin C delante es muda
+L 0xCE00 es_Q
+C 0xCE00 Una Q ...
+C 0xCE04 ... se salta la U que lleva detras
+C 0xCE0E Sin U detras: se queda donde estaba
+L 0xCE0F suena_tal_cual
+L 0xCE12 es_L
+C 0xCE12 Una L ...
+C 0xCE19 ... y otra detras
+C 0xCE1F Una sola: el sonido de la L
+L 0xCE21 elle
+C 0xCE21 Se salta la segunda L ...
+C 0xCE22 ... y suena la Y
+L 0xCE26 es_C
+C 0xCE26 Una C ...
+C 0xCE2D ... delante de E o de I (cuatro comparaciones: mayusculas y minusculas) ...
+C 0xCE2F ... suena como la Z
+C 0xCE3D ... y si no, como la K; tambien la de CH
+L 0xCE3F busca_sonido
+C 0xCE3F De la A, 0
+C 0xCE41 Dos bytes por letra
+C 0xCE45 La tabla de sonidos
+C 0xCE4C La direccion del suyo
+C 0xCE50 Lo hace sonar
+L 0xCE55 letra_siguiente
+L 0xCE5C fin_del_texto
+B 0xCE5D Hace sonar el sonido de HL. Primer byte, las veces que se repite; dos bytes, cuantas parejas hay; y las parejas, lo que el
+B 0xCE5D altavoz esta arriba y lo que esta abajo, en vueltas de un bucle. El altavoz es el del chasquido de las teclas: bit 7 de la
+B 0xCE5D puerta 0xAA.
+L 0xCE5D hace_sonar
+C 0xCE5D Las repeticiones
+L 0xCE5F una_repeticion
+C 0xCE61 Cuantas parejas, en DE
+L 0xCE65 una_pareja
+C 0xCE65 Lo que esta arriba ...
+C 0xCE67 ... que puede ser nada
+L 0xCE6A arriba
+C 0xCE6A Altavoz arriba; fila 10 del teclado, para no estorbar
+C 0xCE6E Solo gasta tiempo
+L 0xCE73 luego_abajo
+C 0xCE74 Lo que esta abajo; un 0 son 256 vueltas
+L 0xCE75 abajo
+C 0xCE75 Altavoz abajo
+C 0xCE82 Quedan parejas
+C 0xCE84 Vuelta al principio del sonido para repetirlo
+L 0xCE88 gasta_tiempo
+C 0xCE88 No hace nada: dejar pasar unos ciclos
+B 0xCE8A Prepara el VDP para leer la direccion HL
+L 0xCE8A direccion_de_lectura
+C 0xCE8A Primero el byte bajo ...
+C 0xCE8E ... y el alto sin el bit 6: lectura
+B 0xCE93 De x (C), y (B) a direccion de la tabla de puntos (HL); en A, el punto dentro del byte
+L 0xCE93 punto_a_VRAM
+C 0xCE97 y entre ocho, la fila ...
+C 0xCE9C ... es el byte alto
+C 0xCE9E x sin sus tres bits de abajo: la casilla por ocho
+C 0xCEA2 La linea dentro de la casilla
+C 0xCEA7 El punto dentro del byte
+L 0xCEAA fila_de_abajo_HL
+C 0xCEAB Una fila de casillas son 256 bytes
+B 0xCEB1 Escribe A en BC + 1 bytes de la VRAM, desde HL
+L 0xCEB1 llena_VRAM
+C 0xCEB1 El valor se escribe dentro del ld a,0 del bucle
+C 0xCEB4 Direccion, y el primer byte
+L 0xCEB7 otro_byte
+C 0xCEB7 El operando lo ha puesto 0xCEB1
+B 0xCEC1 Copia BC bytes de la VRAM, de HL a DE
+L 0xCEC1 copia_VRAM
+C 0xCEC4 Un respiro para el VDP
+C 0xCEC8 A la direccion de destino
+B 0xCED7 Deja HL en el 0xFF numero C a partir de HL: asi se busca en los textos y en las localidades
+L 0xCED7 busca_por_numero
+C 0xCED7 Los 0xFF que ha visto
+L 0xCED9 mira_byte
+L 0xCEDE no_es
+L 0xCEE1 es_un_FF
+C 0xCEE1 Es el que se busca
+L 0xCEE7 parametro_del_USR
+C 0xCEE8 DAC+2: el BASIC deja ahi el numero entero que se pasa con USR(n)
+L 0xCEED escribe_en_HL
+C 0xCEEE Direccion de la VRAM, byte bajo
+C 0xCEF4 El bit 6: escritura
+C 0xCEFB Y el dato
+L 0xCEFE casilla_derecha_HL
+C 0xCEFF Ocho bytes por casilla
+B 0xCF05 De columna (L) y fila (H) a direccion de la tabla de puntos, en HL y en DE
+L 0xCF05 casilla_a_VRAM
+C 0xCF05 La columna, por ocho; la fila ya esta en el byte alto
+B 0xCF0E Salta A dibujos desde HL. Lo que ocupa cada uno sale de su ancho y su alto.
+L 0xCF0E salta_dibujos
+L 0xCF10 salta_uno
+C 0xCF10 El ancho ...
+C 0xCF12 ... y el alto
+C 0xCF16 El alto en casillas ...
+C 0xCF19 ... por el ancho: los colores
+C 0xCF1D Y el alto en puntos por el ancho: los puntos
+L 0xCF25 suma_ancho_por_alto
+C 0xCF29 HL = alto
+C 0xCF2A DE = ancho
+C 0xCF2F Mas adelante en los dibujos
+B 0xCF31 HL = HL x DE. Si se pasa de 65535 sale con el acarreo puesto.
+L 0xCF31 multiplica
+C 0xCF32 Los dieciseis bits
+C 0xCF36 El resultado
+L 0xCF39 un_bit
+C 0xCF39 Lo acumulado, al doble
+C 0xCF3C El bit siguiente, de los de arriba a los de abajo ...
+C 0xCF3F ... no suma
+C 0xCF41 ... o suma DE
+L 0xCF44 bit_siguiente
+L 0xCF46 fin_del_producto
+B 0xCF48 Prepara el VDP para escribir en DE. No toca nada mas.
+L 0xCF48 direccion_de_escritura
+C 0xCF50 El bit 6: escritura
+L 0xCF57 casilla_derecha
+C 0xCF58 Ocho bytes por casilla
+B 0xCF5F DE pasa a la linea de debajo: la siguiente de la casilla o la primera de la de abajo
+L 0xCF5F linea_de_abajo
+C 0xCF60 La linea dentro de la casilla
+C 0xCF62 La ultima
+C 0xCF67 249 bytes: siete atras y una fila adelante
+L 0xCF6E misma_casilla
+B 0xCF70 De columna (C) y fila (B) a direccion de la tabla de colores, en DE
+L 0xCF70 casilla_a_color
+C 0xCF70 La columna, por ocho
+C 0xCF77 0x2000, la tabla de colores
+L 0xCF7B alto_en_casillas
+C 0xCF7B De puntos a casillas: entre ocho
+B 0xCF82 Convierte un atributo del Spectrum (A) en un color del MSX y pinta con el las ocho lineas de la casilla DE.
+L 0xCF82 convierte_y_pinta_color
+C 0xCF83 El brillo
+C 0xCF87 Con brillo, la segunda mitad de la tabla: de 8 a 15
+L 0xCF8D tinta_sin_brillo
+C 0xCF8D Los tres bits de la tinta
+L 0xCF8F busca_tinta
+C 0xCF8F Los colores del Spectrum en el MSX
+C 0xCF93 El indice se escribe dentro del ld a,(ix+0) que viene
+C 0xCF99 La tinta va en la mitad alta
+C 0xCFA1 A medio hacer
+C 0xCFA4 El atributo otra vez, para el papel
+C 0xCFA9 No cambia nada: ya se sabe que el bit 6 esta puesto
+C 0xCFAB Papel y brillo juntos
+L 0xCFAF papel_sin_brillo
+L 0xCFB1 busca_papel
+C 0xCFB1 Tres a la derecha: al sitio de un indice
+C 0xCFB7 El mismo truco: el indice, dentro de la instruccion
+C 0xCFBA El papel, en la mitad baja
+C 0xCFC2 Tinta y papel juntos
+C 0xCFC4 El color, terminado
+B 0xCFC7 Pinta las ocho lineas de la casilla DE con el color de 0xCFD6. La rutina de las localidades (0xD3B4) cambia por un RET la
+B 0xCFC7 primera instruccion cuando solo quiere convertir el color.
+L 0xCFC7 pinta_color
+C 0xCFCE Ocho lineas
+L 0xCFD0 ocho_veces
+D 0xCFD6 0xCFD7 color_a_medias El color que se esta convirtiendo: tinta en la mitad alta, papel en la baja
+L 0xCFD7 fila_de_abajo
+C 0xCFD8 Una fila de casillas son 256 bytes
+D 0xCFDF 0xCFEF colores_del_Spectrum Los dieciseis colores del Spectrum en el MSX. Sin brillo: 1, 4, 6, 13, 12, 5, 10, 14. Con brillo: 1, 7, 8, 9, 3, 5, 11, 15
+F 0xCFDF 8
+D 0xCFEF 0xD00C sitios_de_los_iconos Columna y fila de los catorce iconos, por su numero: oeste, norte, sur, este, mirar, cassette y terminar; coger, consultar, usar, situacion, entrar, salir y voz. Un 0 cierra la lista
+F 0xCFEF 14,14,1
+D 0xD00C 0xD011 sitios_del_menu Las dos opciones del menu de la izquierda: columna 1, filas 16 y 20, y un 0
+F 0xD00C 2,2,1
+D 0xD011 0xD01E sitios_de_los_objetos Columna y fila de las seis casillas de lo que se lleva, y un 0
+F 0xD011 2,2,2,2,2,2,1
+D 0xD01E 0xD02B sitios_de_lo_que_se_lleva Se rehace en 0xD300 con tantas casillas de la lista anterior como objetos se lleven, y ceros. En la cinta van restos de otra cosa
+F 0xD01E 13
+D 0xD02B 0xD033 colores_del_pasillo Dos juegos de cuatro atributos del Spectrum para repintar los pasillos: las paredes de los lados, el centro, uno que no se lee y la puerta del fondo. El primero, magenta, rojo y amarillo; el segundo, rojo, magenta y azul
+F 0xD02B 4
+D 0xD033 0xD03F limites_de_la_flecha Hasta donde llega la flecha (columna y fila minimas, columna y fila maximas) en los iconos, en el menu y en lo que se lleva
+F 0xD033 4
+D 0xD03F 0xD0A9 musica_sobrante Restos de un reproductor de musica por el altavoz: punteros a 0x174E-0x1906 (src/datos.asm), una tabla de notas (de doce en doce, cada octava la mitad que la anterior) y otra de valores que van subiendo. Ninguna rutina los lee
+F 0xD03F w4,1,w4,1,12,12,12,12,12
+D 0xD0A9 0xD0AB lista_de_sitios Que lista de sitios esta usando la flecha
+F 0xD0A9 w1
+D 0xD0AB 0xD0AD sin_uso Dos bytes que nadie lee
+F 0xD0AB 2
+D 0xD0AD 0xD0AF flecha Columna y fila de la flecha
+F 0xD0AD 2
+D 0xD0AF 0xD0B1 flecha_guardada Donde estaba la flecha antes de abrir un menu
+F 0xD0AF 2
+D 0xD0B1 0xD0B3 posicion_del_texto x, y en puntos de la proxima letra
+F 0xD0B1 2
+D 0xD0B3 0xD0B4 sin_uso_2 Un byte que nadie lee
+B 0xD0B4 USR0(&HD0B4), linea 155: mueve la flecha hasta que se elige un icono. Deja en 0xCB04 el icono (1 a 14) y en 0xCB05 lo que
+B 0xD0B4 se haya elegido detras.
+L 0xD0B4 elige_icono
+C 0xD0B5 Nada elegido todavia
+C 0xD0BB Los catorce iconos
+C 0xD0C1 La pone en pantalla
+L 0xD0C4 espera_eleccion
+C 0xD0C4 El primer juego de limites
+C 0xD0C8 El icono de debajo de la flecha
+C 0xD0CA Ha disparado en un hueco: a seguir
+C 0xD0CC El BASIC lo lee en 0xCB04 (linea 155)
+C 0xD0CF Quita la flecha
+C 0xD0D2 Mirar: una pulsacion o dos
+C 0xD0D7 Cassette: donde, y si cargar o guardar
+C 0xD0DC Terminar: pide confirmacion
+C 0xD0E1 Usar: que objeto
+B 0xD0E7 Mueve la flecha una casilla, o ve que se dispara, dentro de los limites numero A. Vuelve con el bit 4 de A puesto si se ha
+B 0xD0E7 disparado, y en E el numero del sitio que hay debajo (0, ninguno).
+L 0xD0E7 mueve_flecha
+C 0xD0E7 Cuatro bytes por juego de limites
+C 0xD0EF E, columna minima ...
+C 0xD0F1 ... y D, fila minima
+C 0xD0F3 C, columna maxima ...
+C 0xD0F5 ... y B, fila maxima
+L 0xD0F7 lee_mando
+C 0xD0F7 Donde esta la flecha
+C 0xD0FA 1, joystick; 0, teclado
+C 0xD100 El joystick, con los mismos bits que salen del teclado
+L 0xD105 lee_teclado
+C 0xD105 Los registros de reserva: E, D, C y B son los limites
+C 0xD107 Fila 8 del teclado: los cursores y la barra
+C 0xD10D Una tecla apretada se lee como un 0
+C 0xD10F Izquierda: bit 1
+L 0xD115 mira_derecha
+C 0xD115 Derecha: bit 0
+L 0xD11B mira_abajo
+C 0xD11B Abajo: bit 2
+L 0xD121 mira_arriba
+C 0xD121 Arriba: bit 3
+L 0xD127 mira_barra
+C 0xD127 La barra: bit 4
+L 0xD12D teclas_leidas
+L 0xD12E mando_leido
+C 0xD12F Nada: a leer otra vez
+C 0xD131 Disparo
+C 0xD137 Quita la flecha y la vuelve a poner ...
+C 0xD13A ... porque asi queda en E el sitio de debajo
+L 0xD13E suelta_el_disparo
+C 0xD13E Hasta que suelte
+C 0xD143 A, otra vez con el bit 4: el que llama lo mira
+L 0xD145 a_la_izquierda
+C 0xD14A Si no esta en el tope
+L 0xD14F no_mas_izquierda
+L 0xD150 a_la_derecha
+C 0xD155 Si no esta en el tope
+L 0xD15A no_mas_derecha
+L 0xD15B hacia_abajo
+C 0xD160 Si no esta en el tope
+L 0xD165 no_mas_abajo
+L 0xD166 hacia_arriba
+C 0xD16B Si no esta en el tope
+L 0xD170 no_mas_arriba
+L 0xD171 mueve_y_espera
+C 0xD171 La posicion nueva
+C 0xD176 Quita la flecha de la vieja ...
+C 0xD179 ... y la pone en la nueva
+C 0xD17E 56 vueltas de 256: la velocidad de la flecha
+L 0xD182 espera_un_poco
+C 0xD187 Vuelve sin el bit 4: el que llama repite
+B 0xD188 Pone la flecha en 0xD0AD. Si cae sobre un sitio de la lista (3 x 3 casillas), pasa su fondo de negro a azul. Guarda en 0xCB5D
+B 0xD188 donde ha tocado los colores, y en 0xCB5F la direccion y los ocho bytes que tapa. Vuelve con E = numero del sitio, o 0.
+L 0xD188 pone_flecha
+C 0xD18B La lista de sitios
+C 0xD18F Cuenta los sitios
+C 0xD192 Todavia no ha tocado colores
+L 0xD197 un_sitio
+C 0xD198 Su columna
+C 0xD19B El 0 del final: no hay nada debajo
+C 0xD1A1 Su fila
+C 0xD1A8 La flecha esta en la columna del sitio o en las dos de su derecha
+C 0xD1B2 Y en su fila o en las dos de debajo
+C 0xD1BC La direccion de sus colores
+C 0xD1BF Apuntada para devolverlos
+C 0xD1C3 Tres filas ...
+L 0xD1C5 fila_marcada
+C 0xD1C7 ... de tres casillas
+L 0xD1C9 casilla_marcada
+C 0xD1CA El color de su primera linea
+C 0xD1D4 El fondo
+C 0xD1D6 Si es negro ...
+C 0xD1DD ... pasa a azul oscuro (4)
+L 0xD1E0 color_de_la_marca
+C 0xD1E2 Las ocho lineas de la casilla
+C 0xD1F1 E, el numero del sitio
+L 0xD1F4 sin_sitio
+L 0xD1F6 pinta_la_flecha
+C 0xD1F7 Donde se guarda lo que tapa
+C 0xD1FE La casilla de la flecha
+C 0xD201 Ocho parejas: lo que se deja y lo que se pone
+C 0xD204 La direccion
+C 0xD20E Ocho lineas
+L 0xD210 linea_de_flecha
+C 0xD211 Lo que hay ...
+C 0xD219 ... se guarda ...
+C 0xD21C ... se recorta el hueco ...
+C 0xD21E ... y se pone la flecha
+B 0xD22E Quita la flecha: devuelve los colores del sitio que marcaba y los ocho bytes que tapaba
+L 0xD22E quita_flecha
+C 0xD232 Los colores que toco
+C 0xD239 Ninguno
+C 0xD23D Tres filas ...
+L 0xD23F fila_sin_marca
+C 0xD241 ... de tres casillas
+L 0xD243 casilla_sin_marca
+C 0xD244 El color de su primera linea
+C 0xD24E El fondo, si es azul oscuro ...
+C 0xD257 ... vuelve a negro
+L 0xD25A color_sin_marca
+L 0xD26B devuelve_lo_tapado
+C 0xD26B La direccion que tapaba
+C 0xD26F Sus ocho lineas
+L 0xD271 linea_devuelta
+B 0xD282 El disparo: distinto de cero si esta apretado
+L 0xD282 mira_disparo
+C 0xD282 Joystick o teclado
+C 0xD288 Fila 8 del teclado
+C 0xD28F La barra
+L 0xD293 disparo_del_joystick
+C 0xD296 El primer boton
+B 0xD299 Mirar. mueve_flecha ha vuelto con el disparo ya suelto: si se aprieta otra vez antes de 8192 vueltas, 0xCB05 se queda en 0 (el
+B 0xD299 BASIC dice que hay en el suelo); si no, un 1 (lo ensenia de cerca).
+L 0xD299 mira_una_o_dos_veces
+L 0xD29C espera_el_segundo
+C 0xD29F Segunda pulsacion: vuelve con el 0
+C 0xD2A5 Una sola
+B 0xD2AB Cassette: primero, disco o cinta (se queda en 0xCB06); luego, cargar o guardar (0xCB05)
+L 0xD2AB menu_del_cassette
+C 0xD2AB Los dibujos 36 y 37: DISCO y CINTA
+C 0xD2B0 Lo elegido queda en 0xCB05 ...
+C 0xD2B6 ... y se guarda aqui: el segundo menu lo pisa
+C 0xD2BA Se ha arrepentido
+C 0xD2BC Los dibujos 32 y 33: LOAD y SAVE
+L 0xD2C1 menu_de_terminar
+C 0xD2C1 Los dibujos 34 y 35: ABORT y VOLVER
+C 0xD2C6 Borra la escena ...
+C 0xD2C9 ... y pinta en medio (columna 17, fila 3) ...
+C 0xD2CC ... el icono de terminar (26) al doble de tamano
+C 0xD2D1 Salta a la instruccion siguiente
+B 0xD2D3 Las dos opciones de la izquierda: vuelve con la elegida (1, 2 o 0) en 0xCB05
+L 0xD2D3 elige_opcion
+C 0xD2D4 Sus dos sitios
+C 0xD2DA Donde estaba la flecha
+C 0xD2DD Empieza en la columna 2, fila 19
+L 0xD2E6 espera_opcion
+C 0xD2E6 El segundo juego de limites
+C 0xD2EB Hasta que dispare
+C 0xD2EF La opcion
+L 0xD2F0 fin_del_menu
+C 0xD2F0 Fuera la flecha
+C 0xD2F3 Y donde estaba
+C 0xD2F9 Borra el recuadro de las opciones
+B 0xD2FC Usar: la flecha pasa a lo que se lleva, y queda en 0xCB05 el objeto elegido (1 a 6) o 0
+L 0xD2FC elige_objeto
+C 0xD300 La lista de sitios, a cero
+C 0xD309 B es 0
+C 0xD30C Los seis sitios
+C 0xD310 Lo que se lleva, acabado en 0
+L 0xD318 un_objeto
+C 0xD31C Un sitio por objeto: su columna ...
+C 0xD323 ... y su fila
+C 0xD32A Cuantos lleva
+L 0xD32E objetos_contados
+C 0xD330 No lleva nada: vuelve con un 0
+C 0xD338 La flecha empieza en la columna 3, fila 7
+L 0xD341 espera_objeto
+C 0xD341 El tercer juego de limites
+C 0xD34C Ha disparado en un hueco
+C 0xD34E El objeto que hay en esa casilla
+L 0xD358 guarda_flecha
+L 0xD35F recupera_flecha
+B 0xD366 USR4: pinta la localidad C, y si es de verdad (0 a 67; de 68 en adelante son personajes y sucesos) deja en 0xCB0A sus salidas
+B 0xD366 (norte, sur, oeste y este, un byte cada una) y en 0xCB0E el objeto que hay.
+L 0xD366 usr4_pinta_localidad
+C 0xD36A 68 en adelante: solo el dibujo
+C 0xD36E Una para el dibujo y otra para la tabla
+C 0xD370 Las salidas de antes pasan a 0xCB0F
+C 0xD37C Un byte por localidad: las salidas en los cuatro bits de arriba
+C 0xD387 Donde las lee el BASIC
+L 0xD38A una_salida
+C 0xD38B El bit siguiente
+L 0xD391 apunta_salida
+C 0xD395 Y en los tres de abajo, el objeto
+L 0xD39A busca_escena
+C 0xD39A La lista de lo que se pinta en cada una
+C 0xD3A0 Borra la escena
+C 0xD3A4 Con el bit 7: igual que otra
+C 0xD3A8 El numero de la otra, y a empezar
+L 0xD3AE escena_propia
+C 0xD3AE El color de fondo de la escena
+C 0xD3B2 Cambia por un RET el principio de pinta_color ...
+C 0xD3B8 ... para convertir el atributo sin pintar nada
+C 0xD3BB Y lo deja como estaba
+C 0xD3C3 Los colores de toda la escena
+L 0xD3C7 una_pieza
+C 0xD3C8 El 0xFF de la localidad siguiente
+C 0xD3CB Columna ...
+C 0xD3CD ... fila ...
+C 0xD3CF ... y numero de dibujo
+C 0xD3D1 Al doble de tamano
+C 0xD3D8 No sirve de nada: el resultado no se mira
+C 0xD3E0 Con el bit 7 no es una pieza ...
+C 0xD3E6 ... es una orden para cambiar los colores
+B 0xD3EC Cambia los colores de lo que se acaba de pintar: 1 y 2, los pasillos de los dos colores; 3, amanecer (negro sobre azul); 4, de
+B 0xD3EC noche o de dia (cian sobre blanco)
+L 0xD3EC cambia_colores
+C 0xD3EF 3 en adelante: toda la escena de un color
+C 0xD3F3 El pasillo 1 ...
+C 0xD3F6 ... o el 2
+L 0xD3FE pasillo
+C 0xD3FE Los colores de la fila 1, columna 9
+C 0xD401 Cinco veces ...
+L 0xD403 dos_filas
+C 0xD405 ... dos filas
+L 0xD407 fila_de_pasillo
+C 0xD40A Las dos casillas de la izquierda
+C 0xD417 Las dieciocho de en medio
+L 0xD41C casilla_de_en_medio
+C 0xD426 Y las dos de la derecha
+C 0xD42D La ultima, sin volver a convertir
+C 0xD43C El cuarto color del juego: el tercero no se lee
+C 0xD43F Fila 3, columna 15: la puerta del fondo
+C 0xD443 Ocho filas
+L 0xD448 fila_de_la_puerta
+C 0xD44F Diez casillas
+L 0xD460 un_solo_color
+C 0xD463 Negro sobre azul claro
+C 0xD467 Cian sobre blanco
+L 0xD469 pinta_un_solo_color
+B 0xD46C Dos instrucciones a las que no llega nadie: recogerian el parametro de un USR para la rutina que sigue
+L 0xD46C sin_uso_menu_por_USR
+B 0xD470 Pinta las dos opciones del menu numero A (0 a 2) a la izquierda
+L 0xD470 pinta_opciones
+C 0xD473 Los dibujos van de dos en dos desde el 32
+C 0xD478 Columna 1, fila 16
+C 0xD480 Columna 1, fila 20
+B 0xD486 USR0(&HD486), linea 4020: borra la escena y la deja en negro sobre negro; lo que se pinte despues trae sus colores
+L 0xD486 escena_a_negro
+L 0xD48E borra_escena
+C 0xD490 Fila 1, columna 9
+C 0xD493 Diez filas de 22 casillas
+C 0xD496 Salta a la instruccion siguiente
+B 0xD498 Pone a cero un rectangulo: DE, donde; B filas de C + 1 bytes
+L 0xD498 borra_rectangulo
+C 0xD4A5 Una fila mas abajo
+B 0xD4AE Pinta del color A (ya del MSX) las 22 x 10 casillas de la escena
+L 0xD4AE colores_de_la_escena
+C 0xD4B1 Fila 1, columna 9, en la tabla de colores
+L 0xD4B6 fila_de_la_escena
+C 0xD4BB 22 casillas
+L 0xD4CF borra_opciones
+C 0xD4D1 Fila 16, columna 1: tres casillas por siete filas
+C 0xD4D7 Con DE y BC ya guardados
+B 0xD4D9 El joystick, en el puerto 1 o en el 2, con los bits del Kempston del Spectrum: derecha, izquierda, abajo, arriba y disparo.
+B 0xD4D9 Es la misma rutina que lleva Rocky.
+L 0xD4D9 lee_joystick
+C 0xD4DC Registro 15 del PSG: que puerto se lee
+C 0xD4E2 El bit 6 a cero: el 1
+C 0xD4E8 El registro 14: lo que marca
+C 0xD4EF Las cuatro direcciones y el primer boton
+C 0xD4F1 Algo hay
+C 0xD4F3 Si no, el puerto 2
+L 0xD508 pasa_a_Kempston
+C 0xD509 Las direcciones ...
+C 0xD50E ... cambiadas de orden con la tabla
+C 0xD513 El boton ya esta en su bit
+D 0xD51A 0xD52A orden_de_las_direcciones Lo que marca el joystick del MSX (arriba, abajo, izquierda y derecha en los bits 0 a 3) con los bits al reves: arriba pasa al 3 y derecha al 0
+F 0xD51A 8
+B 0xD52A Las ocho lineas de la casilla DE, con el valor A
+L 0xD52A llena_casilla
+L 0xD530 linea_de_casilla
+B 0xD538 USR0(&HD538), linea 2180: la caida al pozo de lodo. Cinco marcos, uno dentro de otro, que aparecen y desaparecen con un pitido
+B 0xD538 cada uno, dieciocho veces.
+L 0xD538 caida_al_pozo
+C 0xD53D La escena, vacia ...
+C 0xD540 ... y blanca sobre negra
+C 0xD545 Dieciocho vueltas: par, asi que al final no queda ninguno
+L 0xD547 una_vuelta
+C 0xD548 El de fuera: columna 9, fila 1 ...
+C 0xD54B ... de 22 x 10 casillas
+L 0xD550 un_marco
+C 0xD554 Le da la vuelta a sus cuatro lados
+C 0xD558 El tono sale del ancho y de la columna
+C 0xD55D Dos ondas
+C 0xD560 El pitido
+C 0xD564 Una casilla mas adentro ...
+C 0xD567 ... y dos menos de alto y de ancho
+C 0xD56B Dos instrucciones que se anulan
+B 0xD579 Da la vuelta a los puntos de un marco: columna L, fila H, ancho C y alto B en casillas. Hacerlo dos veces lo borra.
+L 0xD579 marco_al_reves
+C 0xD57B El alto, en puntos ...
+C 0xD57E ... sin los lados de arriba y de abajo
+C 0xD585 El lado de arriba
+L 0xD58A una_linea_de_lados
+C 0xD596 El punto de mas a la izquierda
+C 0xD5A0 El otro extremo: el ancho por ocho, menos una casilla
+C 0xD5B4 El punto de mas a la derecha
+C 0xD5C3 El lado de abajo
+L 0xD5C9 linea_al_reves
+L 0xD5CA byte_al_reves
+C 0xD5D3 Los ocho puntos
+B 0xD5E2 Un pitido por el altavoz de las teclas: HL, el tono; DE + 1, las ondas. Tiene la forma de la rutina BEEPER de la ROM del
+B 0xD5E2 Spectrum: los dos bits bajos del tono se afinan saltandose hasta tres nop con jp (ix). Es la misma que lleva Rocky.
+L 0xD5E2 pitido
+C 0xD5E3 El tono: L entre cuatro ...
+C 0xD5E8 ... y su resto, al reves
+C 0xD5EE El primero de los tres nop
+C 0xD5F2 Se salta los que sobran
+C 0xD5F4 Altavoz abajo
+L 0xD5F6 tres_nop
+L 0xD5F7 dos_nop
+L 0xD5F8 un_nop
+L 0xD5F9 cuenta_la_espera
+C 0xD5F9 Los contadores empiezan de uno en uno
+L 0xD5FB gasta_C
+C 0xD5FE Y cuando se acaba, 63 vueltas mas por cada B
+C 0xD604 Da la vuelta al altavoz
+C 0xD608 El tono otra vez para la media onda siguiente
+C 0xD60A Arriba o abajo
+C 0xD60E Al bajar mira si quedan
+C 0xD615 A tres_nop, tantos mas alla como afine el tono
+L 0xD617 media_onda_de_arriba
+C 0xD618 Una vuelta mas: lo que se tarda en la otra rama
+L 0xD61B fin_del_pitido
+B 0xD61C USR0(&HD61C), lineas 10 y 9111: la pantalla del juego. La borra, reparte los objetos, y pinta los marcos y los catorce iconos.
+L 0xD61C prepara_pantalla
+C 0xD61C Todo apagado
+C 0xD622 Los objetos, segun el reparto de 0xCB09
+C 0xD625 Lo que se lleva: nada
+C 0xD631 La flecha, en medio de los iconos
+C 0xD637 Las cuatro flechas de rumbo, en un solo dibujo
+C 0xD63F Dibujos 24, 25 y 26: mirar, cassette y terminar
+C 0xD649 Coger, consultar y usar, tambien en uno
+C 0xD651 Dibujos 28 a 31: situacion, entrar, salir y voz
+C 0xD65B Marcos de color magenta (3)
+C 0xD65D El de lo que se lleva: 6 x 10 por dentro
+C 0xD666 El de la escena: 22 x 10
+C 0xD66F El de los menus: 3 x 7
+C 0xD678 El de los iconos: 25 x 7
+B 0xD67E Un marco: columna L, fila H; por dentro, E de ancho y D de alto; color C (atributo del Spectrum). Las ocho piezas van seguidas:
+B 0xD67E esquina, borde, esquina, izquierda, derecha, esquina, borde y esquina.
+L 0xD67E pinta_marco
+C 0xD680 La esquina
+C 0xD683 El borde de arriba
+C 0xD686 La otra esquina
+L 0xD68C lados
+C 0xD68E El lado izquierdo ...
+C 0xD693 ... y a la otra punta
+C 0xD699 Las mismas dos piezas en cada fila
+C 0xD6A0 Las tres de abajo
+L 0xD6A8 una_pieza_del_marco
+C 0xD6AB A su derecha, la pieza siguiente
+L 0xD6AE borde
+L 0xD6B0 casilla_del_borde
+B 0xD6B9 B dibujos seguidos desde el A, cada cuatro columnas
+L 0xD6B9 fila_de_iconos
+C 0xD6C4 Tres casillas de icono y una de hueco
+B 0xD6CB Pinta la pieza A del marco en la columna L, fila H, con el color C
+L 0xD6CB pinta_pieza
+C 0xD6D1 Su direccion en la VRAM
+C 0xD6DB Las piezas del marco
+L 0xD6E1 linea_de_pieza
+C 0xD6EE Y la de su color
+L 0xD6FA borra_puntos
+C 0xD6FD Los 6144 bytes de puntos (y uno mas)
+L 0xD70B borra_colores
+C 0xD711 Blanco sobre negro
+C 0xD719 Las filas 12 a 14, el texto ...
+C 0xD71F ... en amarillo
+B 0xD728 Reparte los objetos: seis localidades en 0xCB14, una por objeto (copa, reloj, silex, llave, espada y balsa), y apunta en la tabla
+B 0xD728 de 0x170A que objeto hay en cada una.
+L 0xD728 reparte_objetos
+C 0xD728 El reparto: 0 a 21, al azar (linea 10)
+C 0xD72E Los repartos van montados: cada uno empieza un byte mas alla
+C 0xD735 Copa, reloj y silex
+C 0xD73A La llave, siempre en la 3: dentro del Templo Cobra
+C 0xD73E El cuarto byte, la espada
+C 0xD740 Y la balsa, siempre en la 38
+C 0xD747 68 localidades
+L 0xD749 quita_objeto
+C 0xD74A Solo las salidas
+C 0xD755 El primer objeto es el 1
+L 0xD757 pone_objeto
+C 0xD75E Junto a las salidas
+C 0xD766 Seis objetos
+B 0xD76B USR0(&HD76B), lineas 100 y 4620: escribe las salidas de 0xCB0A
+L 0xD76B escribe_salidas
+C 0xD76C "SALIDAS:"
+C 0xD774 Cuatro, y el texto 57 es "Norte,"
+L 0xD777 busca_una_salida
+C 0xD77B Tras cuatro vueltas C es 61, "Ninguna "
+C 0xD77F Ninguna
+L 0xD784 hay_salidas
+L 0xD78A una_salida_mas
+C 0xD78E Con su nombre: norte, sur, oeste y este
+L 0xD793 salida_siguiente
+L 0xD799 cierra_salidas
+C 0xD799 El texto 73: un paso atras, para pisar la coma, y un punto
+B 0xD79E USR0(&HD79E), lineas 4330 y 9130: quita de la tabla de localidades los objetos que ya se han cogido (0xCB1A)
+L 0xD79E quita_cogidos
+C 0xD79F La localidad de cada objeto
+C 0xD7A2 Y si se lleva
+L 0xD7A7 mira_objeto
+C 0xD7AA Sigue en su sitio
+C 0xD7B1 La localidad donde estaba ...
+C 0xD7B6 ... se queda solo con las salidas
+L 0xD7BB objeto_siguiente
+B 0xD7C1 USR5: mete el objeto C en lo que se lleva y lo vuelve a pintar
+L 0xD7C1 usr5_coge_objeto
+C 0xD7C4 La lista, acabada en 0
+L 0xD7CA busca_el_final
+L 0xD7D2 al_final
+C 0xD7D3 Los que hay ahora
+L 0xD7D6 ordena_uno
+C 0xD7D6 Ordena la lista de menor a mayor, comparando todos con todos
+L 0xD7DA compara
+C 0xD7DE Los cambia de sitio
+L 0xD7E4 no_cambia
+L 0xD7EC pinta_lo_que_se_lleva
+C 0xD7EC Borra el recuadro
+C 0xD7EF Un sitio por objeto
+L 0xD7F5 pinta_un_objeto
+C 0xD7F6 Se acabaron
+C 0xD7FA El objeto 1 es el dibujo 41
+B 0xD80B USR0(&HD80B), linea 910: Gurka roba la llave. La saca de la lista y la vuelve a pintar.
+L 0xD80B pierde_la_llave
+L 0xD80F busca_la_llave
+C 0xD811 No la lleva
+C 0xD812 La llave es el objeto 4
+L 0xD819 saca_la_llave
+C 0xD81B Los de detras, un sitio adelante
+B 0xD823 Borra el recuadro de lo que se lleva: 6 x 10 casillas
+L 0xD823 borra_lo_que_se_lleva
+C 0xD825 Fila 1, columna 1
+C 0xD82B Con DE y BC ya guardados
+L 0xD82E alto_en_puntos
+C 0xD82E Por ocho
+B 0xD835 Los envoltorios: ponen la RAM en las paginas 0 y 1, llaman y vuelven a dejar la BIOS y el BASIC. DEFUSR, en la linea 5.
+L 0xD835 usr1
+C 0xD835 RAM en las paginas 0 y 1
+C 0xD838 Pinta un dibujo
+C 0xD83B Vuelven la BIOS y el BASIC
+L 0xD83F usr2
+C 0xD842 Escribe un texto
+L 0xD849 usr3
+C 0xD84C Escribe una letra
+L 0xD853 usr4
+C 0xD856 Pinta una localidad
+L 0xD85D usr5
+C 0xD860 Coge un objeto
+B 0xD867 El sexto, sin estrenar: ningun DEFUSR apunta aqui, y llama a la direccion 0, donde no hay ninguna rutina
+L 0xD867 usr6_sin_uso
+B 0xD871 USR0: ejecuta la rutina que se le pasa. Asi llama el BASIC a las que no llevan parametro: A=USR0(&HD76B)
+L 0xD871 usr0
+C 0xD872 El numero que se pasa con USR(n) ...
+C 0xD875 ... es la direccion
+L 0xD881 salta_a_HL
+B 0xD882 Pone la RAM que encontro SEGM en las paginas 0 y 1
+L 0xD882 abre_ram
+C 0xD882 Sin la BIOS en su sitio, una interrupcion colgaria el ordenador
+C 0xD883 Las ranuras con RAM en las cuatro paginas
+C 0xD888 Y las subranuras
+L 0xD88F abre_rom
+C 0xD88F Las ranuras que habia al cargar
+C 0xD894 Con la BIOS puesta ya puede haber interrupciones
+# Mas comentarios de linea
+C 0xCC07 El sitio, para los colores
+C 0xCC0B El VDP no admite que lo interrumpan a medias
+C 0xCC12 El 1 es el primero, asi que se saltan C - 1
+C 0xCC1C El tamano, para los colores
+C 0xCC1F Con el bit 7, por el otro camino
+C 0xCC2C El byte siguiente del dibujo
+C 0xCC30 Quedan casillas en la linea
+C 0xCC37 Quedan lineas
+C 0xCC3A HL ya apunta a los atributos: van detras de los puntos
+C 0xCC3F El alto y el ancho otra vez
+C 0xCC44 Un atributo por casilla de ancho
+C 0xCC4A El atributo siguiente
+C 0xCC4B La casilla de la derecha
+C 0xCC4E Quedan casillas en la fila
+C 0xCC55 Quedan filas
+C 0xCC5C De donde se lee, que HL hace falta para doblar
+C 0xCC60 Los ocho puntos del byte
+C 0xCC68 Lo que rebosa pasa al byte de la izquierda
+C 0xCC6C Un puesto a la izquierda y entra el punto repetido
+C 0xCC70 Quedan puntos
+C 0xCC77 En la linea de abajo
+C 0xCC7E En la linea de abajo, a la derecha
+C 0xCC83 En la de arriba, los de la izquierda
+C 0xCC86 Una casilla a la derecha
+C 0xCC8A Y los de la derecha
+C 0xCC93 El byte siguiente del dibujo
+C 0xCC94 Quedan casillas
+C 0xCC9B Ha pintado dos lineas de una vez
+C 0xCC9E Quedan lineas del dibujo
+C 0xCCA7 De puntos a casillas
+C 0xCCAF Un atributo, para cuatro casillas
+C 0xCCC9 El atributo siguiente
+C 0xCCCB Quedan atributos en la fila
+C 0xCCD1 Ha pintado dos filas de una vez
+C 0xCCD5 Quedan filas
+C 0xCCE3 Una letra del texto
+C 0xCCE8 El principio del texto
+C 0xCCF4 La pone en pantalla
+C 0xCCF7 La siguiente
+C 0xCCFD El codigo de la letra
+C 0xCCFE No toca ningun registro del que llama
+C 0xCD11 Cabe: sigue en la misma linea
+C 0xCD18 No cambia de linea
+C 0xCD1A La linea nueva
+C 0xCD1D Y nada mas: no borra lo que habia
+C 0xCD27 Por ocho: 16, 32 y 64 veces ...
+C 0xCD29 Donde empieza la letra
+C 0xCD33 Los puntos que quedan
+C 0xCD3A El primero es x; el ultimo, x + 5
+C 0xCD3E x de este punto
+C 0xCD57 De una fila a la de encima
+C 0xCD65 Queda la segunda
+C 0xCD6A Puntos apagados
+C 0xCD6E Borra la fila que ha quedado abajo
+C 0xCD76 Ya esta en la ultima linea
+C 0xCD7E y del punto
+C 0xCD83 Una vuelta de mas: el bit empieza en el 0 y tiene que salir por el 7
+C 0xCD87 Hasta su sitio
+C 0xCD89 La mascara
+C 0xCD95 Lo que hay en la VRAM
+C 0xCD9C La mascara al reves
+C 0xCDA2 Lo que hay en la VRAM
+C 0xCDA7 De vuelta a la VRAM
+C 0xCDAC Quedan puntos en la linea
+C 0xCDAF La linea siguiente de la letra
+C 0xCDB3 Quedan lineas
+C 0xCDBA Seis de ancho
+C 0xCDBF Todavia cabe otra
+C 0xCDC2 La posicion
+C 0xCDCA Ocho puntos mas arriba, pero solo como marca
+C 0xCDCB Para la proxima letra
+C 0xCDD3 Una interrupcion ensuciaria el sonido
+C 0xCDD4 Una letra del texto
+C 0xCDD9 Se acabo
+C 0xCDDE No es una letra: callada
+C 0xCDE2 No es una letra: callada
+C 0xCDE6 Ya es mayuscula
+C 0xCDEA No es una letra: callada
+C 0xCDEE La letra, a salvo en E
+C 0xCDF4 La letra de delante
+C 0xCDF8 ch
+C 0xCDFA La C mayuscula
+C 0xCDFC CH
+C 0xCE05 La letra de detras
+C 0xCE08 qu
+C 0xCE0A La U mayuscula
+C 0xCE0C QU
+C 0xCE0F El sonido de la propia letra
+C 0xCE17 La letra de detras
+C 0xCE1B ll
+C 0xCE1D La L mayuscula
+C 0xCE24 Con el sonido de la Y
+C 0xCE28 Las demas letras suenan tal cual
+C 0xCE2B La letra de detras
+C 0xCE33 ce
+C 0xCE37 CI
+C 0xCE3B ci
+C 0xCE44 Lo que queda de texto
+C 0xCE4B La entrada de la letra
+C 0xCE4F HL, el sonido
+C 0xCE55 La letra siguiente
+C 0xCE56 Una menos
+C 0xCE59 Quedan letras
+C 0xCE5F Las veces que faltan
+C 0xCE60 El principio, para repetirlo
+C 0xCE63 DE, las parejas
+C 0xCE68 Nada arriba: pasa a la segunda mitad
+C 0xCE6C A la puerta del altavoz
+C 0xCE71 Mientras quede cuenta, lo repite
+C 0xCE77 A la puerta del altavoz
+C 0xCE7C Mientras quede cuenta, lo repite
+C 0xCE7E La pareja siguiente
+C 0xCE7F Una menos
+C 0xCE86 Quedan repeticiones
+C 0xCE8B La primera mitad de la direccion
+C 0xCE90 Y la segunda
+C 0xCE98 Dos veces mas: ya es y entre ocho
+C 0xCE9A Solo la fila
+C 0xCEA4 Mas la linea de la casilla
+C 0xCEAE HL, una fila mas abajo
+C 0xCEB9 El VDP avanza solo
+C 0xCEBE Quedan bytes
+C 0xCEC6 El byte de origen
+C 0xCECD Al de destino
+C 0xCECF Uno mas alla en los dos sitios
+C 0xCED4 Quedan bytes
+C 0xCEDA Principio de texto o de localidad
+C 0xCEDF Sigue buscando
+C 0xCEE3 HL se queda en ese 0xFF
+C 0xCEE4 Uno visto
+C 0xCEEB Con el byte bajo basta: son numeros de 0 a 255
+C 0xCEEF La primera mitad de la direccion
+C 0xCEF6 Y la segunda
+C 0xCF02 HL, una casilla a la derecha
+C 0xCF07 Dos veces mas
+C 0xCF0B Copia en DE
+C 0xCF0F Los que hay que saltar
+C 0xCF11 C, el ancho; B, el alto
+C 0xCF15 El tamano, que hace falta dos veces
+C 0xCF21 Quedan por saltar
+C 0xCF28 El alto y el ancho, a dieciseis bits
+C 0xCF2B Los bytes que ocupa
+C 0xCF34 El primer factor, en A y C
+C 0xCF3A No cabe: vuelve con el acarreo puesto
+C 0xCF42 No cabe
+C 0xCF44 Los dieciseis bits del primer factor
+C 0xCF4B La primera mitad de la direccion
+C 0xCF52 Y la segunda
+C 0xCF55 HL y DE, como estaban
+C 0xCF5B Una casilla a la derecha
+C 0xCF64 No: basta con sumar uno
+C 0xCF6A La primera linea de la casilla de debajo
+C 0xCF6E La linea siguiente
+C 0xCF79 Fila en el byte alto
+C 0xCF7D Dos veces mas
+C 0xCF85 Sin brillo, la primera mitad
+C 0xCF89 Tinta y brillo: de 8 a 15
+C 0xCF96 El 0 lo acaba de cambiar 0xCF93
+C 0xCF9B Hasta los bits 4 a 7
+C 0xCFA7 El papel sin brillo
+C 0xCFAF Solo el papel
+C 0xCFBE El color del papel
+C 0xCFBF La tinta, ya en su sitio
+C 0xCFCA El color del MSX
+C 0xCFD2 El VDP avanza solo
+C 0xCFDB Una fila mas abajo
+C 0xD0B8 Los dos bytes: 0xCB04 y 0xCB05
+C 0xD0BE Sera la lista en la que se busca
+C 0xD0C5 Una casilla cada vez
+C 0xD0C9 Ni disparo ni sitio dan 0: solo vale con los dos
+C 0xD0E6 Los demas iconos no preguntan nada mas
+C 0xD0EC Los tres juegos de limites
+C 0xD0FD Que mando se eligio al principio
+C 0xD103 Con los bits en A
+C 0xD106 Todo suelto
+C 0xD10A 0xAA: el 8 de abajo es la fila
+C 0xD10C 0xA9: lo que marca la fila
+C 0xD113 Izquierda
+C 0xD119 Derecha
+C 0xD11F Abajo
+C 0xD125 Arriba
+C 0xD12B Disparo
+C 0xD133 Sin disparo: a mover
+C 0xD135 A salvo, que se usa A para otra cosa
+C 0xD136 La posicion no cambia
+C 0xD141 Sigue apretado
+C 0xD147 No es izquierda
+C 0xD14C Ya esta en la primera columna
+C 0xD14E Una columna a la izquierda
+C 0xD152 No es derecha
+C 0xD157 Ya esta en la ultima columna
+C 0xD159 Una columna a la derecha
+C 0xD15D No es abajo
+C 0xD162 Ya esta en la ultima fila
+C 0xD164 Una fila abajo
+C 0xD168 No es arriba
+C 0xD16D Ya esta en la primera fila
+C 0xD16F Una fila arriba
+C 0xD17D Vuelve el mando a A
+C 0xD182 256 vueltas
+C 0xD185 Quedan tandas
+C 0xD188 Donde esta la flecha
+C 0xD197 El numero de este sitio
+C 0xD1AB Mas a la izquierda que la flecha
+C 0xD1AF La flecha queda mas a la derecha
+C 0xD1B5 La flecha queda por encima
+C 0xD1B9 La flecha queda por debajo
+C 0xD1CF El color
+C 0xD1D8 Tiene otro fondo: se deja
+C 0xD1DB La tinta no se toca
+C 0xD1E5 La casilla de la derecha
+C 0xD1EC La fila de debajo
+C 0xD1F4 La flecha no esta en ningun sitio
+C 0xD209 Byte alto
+C 0xD216 Los ocho puntos que hay debajo
+C 0xD21F Y se escribe donde estaba
+C 0xD224 La linea de la flecha
+C 0xD229 La linea siguiente
+C 0xD22A Quedan lineas
+C 0xD235 DE, la direccion de los colores
+C 0xD23B La flecha no marcaba nada
+C 0xD249 El color
+C 0xD252 Tiene otro fondo: se deja
+C 0xD255 La tinta no se toca
+C 0xD25C Las ocho lineas
+C 0xD26D DE, la direccion en la tabla de puntos
+C 0xD271 Lo que habia
+C 0xD277 De vuelta a la pantalla
+C 0xD27A La linea siguiente
+C 0xD27B Quedan lineas
+C 0xD286 Con joystick
+C 0xD28A Que fila se lee
+C 0xD28C Las ocho teclas, a 0 las apretadas
+C 0xD28E A 1 las apretadas
+C 0xD293 El bit 4 es el boton
+C 0xD299 Lo que espera
+C 0xD2A3 Sigue esperando
+C 0xD2A7 Para el BASIC
+C 0xD2AD Las pinta a la izquierda
+C 0xD2B3 Disco o cinta
+C 0xD2BB El menu 0
+C 0xD2BF Vuelve con LOAD o SAVE en 0xCB05
+C 0xD2C3 ABORT y VOLVER
+C 0xD2CE Vuelve por la instruccion siguiente
+C 0xD2D7 La flecha busca solo entre esos dos
+C 0xD2E0 Dentro del recuadro de las opciones
+C 0xD2E3 La pinta alli
+C 0xD2ED Solo se ha movido
+C 0xD2F6 Para el BASIC
+C 0xD2FD Para volver a los iconos al acabar
+C 0xD306 Trece bytes en total
+C 0xD316 Todavia ninguno
+C 0xD31A El 0 del final
+C 0xD31F La columna, a la lista nueva
+C 0xD326 Y la fila
+C 0xD32C El siguiente
+C 0xD335 Entre esas casillas se busca
+C 0xD33E La pinta alli
+C 0xD348 Solo se ha movido
+C 0xD34F De 0 en adelante
+C 0xD354 Su sitio en la lista
+C 0xD356 Con el objeto en A
+C 0xD35B La guarda
+C 0xD362 La devuelve
+C 0xD369 El numero de localidad
+C 0xD376 Cuatro salidas y un objeto
+C 0xD384 Su byte
+C 0xD38D La salida esta cerrada
+C 0xD38F La salida esta abierta
+C 0xD393 Norte, sur, oeste y este
+C 0xD396 El objeto, de 1 a 6, o 0
+C 0xD398 0xCB0E
+C 0xD39D Cuenta los 0xFF
+C 0xD3A6 Tiene su propia lista
+C 0xD3AC A buscar la otra
+C 0xD3B4 Se cambia a si mismo
+C 0xD3C0 El color ya convertido
+C 0xD3CA No hay mas piezas
+C 0xD3D5 Lo pinta
+C 0xD3DE No hay mas: acaba al repetir el bucle
+C 0xD3E2 Otra pieza
+C 0xD3E4 Que cambio
+C 0xD3EA A por la siguiente
+C 0xD3F1 3 y 4
+C 0xD3F8 El primer juego
+C 0xD3FD Cuatro bytes mas alla
+C 0xD40B Un lado
+C 0xD411 El mismo color, sin convertir
+C 0xD418 El centro
+C 0xD41A Dieciocho casillas
+C 0xD424 Quedan casillas
+C 0xD427 El otro lado
+C 0xD433 La fila de debajo
+C 0xD436 La segunda fila
+C 0xD43A Diez filas en total
+C 0xD442 El color de la puerta
+C 0xD445 Lo convierte y pinta la primera casilla
+C 0xD44A Ya convertido
+C 0xD452 Ocho lineas por diez casillas
+C 0xD457 La fila de debajo
+C 0xD45A Quedan filas
+C 0xD465 El Z es de la comparacion de 0xD3EF: era un 3
+C 0xD469 Las 22 x 10 casillas
+C 0xD470 No hay mas menus
+C 0xD474 0x20 es el dibujo 32
+C 0xD47B La opcion de arriba
+C 0xD47F El dibujo siguiente
+C 0xD483 La opcion de abajo
+C 0xD489 Tinta y papel negros
+C 0xD49D Puntos apagados
+C 0xD49E Una fila del rectangulo
+C 0xD4A9 Quedan filas
+C 0xD4B4 Diez filas de casillas
+C 0xD4BE Los colores de una fila
+C 0xD4C5 La fila de debajo
+C 0xD4C9 Quedan filas
+C 0xD4DE Se pide por 0xA0
+C 0xD4E0 Se lee por 0xA2
+C 0xD4E4 Lo demas del registro queda como la BIOS lo quiere
+C 0xD4E6 Y se escribe por 0xA1
+C 0xD4EC Los contactos, a 0 los apretados
+C 0xD4EE A 1 los apretados
+C 0xD4FB El bit 6 a uno: el 2
+C 0xD503 Los contactos del segundo
+C 0xD506 Direcciones y primer boton
+C 0xD50B El indice en la tabla
+C 0xD515 Junta el boton y las direcciones
+C 0xD532 El VDP avanza solo
+C 0xD534 Quedan lineas
+C 0xD542 0xF1
+C 0xD54E Cinco marcos
+C 0xD551 B, el alto; C, el ancho
+C 0xD55A El doble del ancho, con la columna mezclada
+C 0xD565 Una fila mas abajo ...
+C 0xD566 ... y una columna mas a la derecha
+C 0xD568 Uno por arriba y otro por abajo
+C 0xD569 Uno por la izquierda y otro por la derecha
+C 0xD56E Quedan marcos
+C 0xD571 Quedan vueltas
+C 0xD580 La esquina de arriba a la izquierda
+C 0xD58A La linea de debajo
+C 0xD593 Lo que hay
+C 0xD59D Con el punto cambiado
+C 0xD5A1 Ocho bytes por casilla
+C 0xD5A7 La misma linea, en la ultima casilla
+C 0xD5B1 Lo que hay
+C 0xD5BB Con el punto cambiado
+C 0xD5BE Quedan lineas
+C 0xD5C0 La ultima linea
+C 0xD5C9 Las casillas de ancho
+C 0xD5D0 Lo que hay
+C 0xD5DA Lo contrario
+C 0xD5DC La casilla de la derecha
+C 0xD5DF Quedan casillas
+C 0xD5E2 Una interrupcion ensuciaria el sonido
+C 0xD5E4 Entre cuatro
+C 0xD5E9 De 0 a 3
+C 0xD5F6 Nada: cuatro ciclos cada uno
+C 0xD5FC La espera corta
+C 0xD601 La espera larga
+C 0xD606 Arriba o abajo
+C 0xD60C Acaba de subir
+C 0xD610 Se acabaron
+C 0xD613 La cuenta corta otra vez
+C 0xD614 Una onda menos
+C 0xD619 Sin mirar si quedan: se mira solo al bajar
+C 0xD61F Blanco sobre negro, y el texto en amarillo
+C 0xD62F 0xCB51 a 0xCB57
+C 0xD634 Columna 18, fila 19
+C 0xD63C Columna 6, fila 16
+C 0xD646 Columnas 19, 23 y 27 de la fila 16
+C 0xD64E Columna 6, fila 20
+C 0xD658 Columnas 16, 20, 24 y 28 de la fila 20
+C 0xD663 Columna 0, fila 0
+C 0xD66C Columna 8, fila 0
+C 0xD675 Columna 0, fila 15
+C 0xD67B Columna 5, fila 15: sigue por pinta_marco
+C 0xD67F La pieza 0
+C 0xD68B Tantas filas como alto por dentro
+C 0xD696 El lado derecho
+C 0xD69E Quedan filas
+C 0xD6A5 El borde de abajo
+C 0xD6A8 La pinta con el color C
+C 0xD6AF Las casillas del borde
+C 0xD6B4 Todas con la misma pieza
+C 0xD6B7 La pieza siguiente
+C 0xD6BD El dibujo A
+C 0xD6C3 El dibujo siguiente
+C 0xD6C8 Quedan dibujos
+C 0xD6D8 Ocho bytes por pieza
+C 0xD6DE Donde empieza
+C 0xD6E7 Una linea
+C 0xD6EB Quedan lineas
+C 0xD6F3 El color C, a las ocho lineas
+C 0xD704 Borra todos los puntos
+C 0xD70E La tabla de colores
+C 0xD716 Toda del mismo color
+C 0xD721 Las tres filas
+C 0xD731 Donde empieza su reparto
+C 0xD738 0xCB14 a 0xCB16
+C 0xD73C 0xCB17
+C 0xD742 0xCB19
+C 0xD743 La tabla de localidades
+C 0xD74E Hasta la ultima
+C 0xD757 La localidad del objeto
+C 0xD75F El numero de objeto, en los bits 0 a 2
+C 0xD768 Quedan objetos
+C 0xD76E Lo escribe
+C 0xD771 Las cuatro salidas de esta localidad
+C 0xD779 Hay al menos una
+C 0xD77D Quedan salidas por mirar
+C 0xD78D Cerrada
+C 0xD790 El nombre de la salida
+C 0xD797 Quedan salidas
+C 0xD79B Vuelve desde alli
+C 0xD7A5 Seis objetos
+C 0xD7A9 0, no se lleva
+C 0xD7B8 El objeto desaparece del suelo
+C 0xD7BE Quedan objetos
+C 0xD7CC Aqui acaba lo que hay
+C 0xD7CF Uno mas
+C 0xD7D2 El nuevo, detras del ultimo
+C 0xD7DB Compara dos de la lista
+C 0xD7DC Van en su orden
+C 0xD7DF Uno en el sitio del otro ...
+C 0xD7E2 ... y el otro en el del uno
+C 0xD7E6 Hasta el final de la lista
+C 0xD7EA Y otra vez con el siguiente
+C 0xD7F2 Lo que se lleva, acabado en 0
+C 0xD801 Lo pinta en su casilla
+C 0xD806 El sitio siguiente
+C 0xD808 Y el objeto siguiente
+C 0xD80C Lo que se lleva
+C 0xD814 Aqui esta
+C 0xD81F Tambien el 0 del final
+C 0xD821 Y lo pinta todo de nuevo
+C 0xD828 48 bytes: seis casillas
+C 0xD83F RAM en las paginas 0 y 1
+C 0xD845 Vuelven la BIOS y el BASIC
+C 0xD849 RAM en las paginas 0 y 1
+C 0xD84F Vuelven la BIOS y el BASIC
+C 0xD853 RAM en las paginas 0 y 1
+C 0xD859 Vuelven la BIOS y el BASIC
+C 0xD85D RAM en las paginas 0 y 1
+C 0xD863 Vuelven la BIOS y el BASIC
+C 0xD867 RAM en las paginas 0 y 1
+C 0xD86D Vuelven la BIOS y el BASIC
+C 0xD876 RAM en las paginas 0 y 1
+C 0xD87A Una llamada a la direccion que hay en HL
+C 0xD87D Vuelven la BIOS y el BASIC
+C 0xD881 La rutina vuelve con su RET a 0xD87D
+C 0xD886 Fuera la ROM
+C 0xD88B El registro de subranuras; sin ranuras expandidas es RAM normal
+C 0xD892 Vuelve la ROM

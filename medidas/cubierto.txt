@@ -1,0 +1,57 @@
+Sentencias del BASIC que no se han ejecutado (linea, y cual de ella):
+  98  GOTO 98
+  800  RETURN
+  4015  GOTO 4070
+  4110  BSAVE "COBRA.GAM",&HCB07,&HCB2C : FOR J=1 TO 500 : GOTO 4130
+  4140  BLOAD "COBRA.GAM",&H25 : FOR J=1 TO 500 : GOTO 4160
+  4176  GOTO 4190
+  4177  GOTO 4190
+  4310  GOTO 150
+  4324  LL%=1
+  4550  GOTO 9960
+  5010  A=USR2(46) : GOTO 150
+  5250  STOP
+  5450  GOSUB 9970 : GOTO 150
+  9030  IF PEEK(&HCB07)=0 : RETURN
+  9040  RETURN
+  9900  GOTO 9900
+  9905  GOTO 9904
+  9960  A=USR2(36) : GOTO 150
+  9999  RUN : RETURN
+Instrucciones de src/codigo.asm que no se han ejecutado (de 1758):
+  CD13  ld a,h
+  CD14  add a,008h
+  CD16  cp 048h
+  CD18  jr nc,al_principio
+  CD1A  ld h,a
+  CD1B  xor a
+  CE0A  cp 055h
+  CE0C  jr z,suena_tal_cual
+  CE0E  dec hl
+  D46C  call parametro_del_USR
+  D46F  ld a,c
+  D867  call abre_ram
+  D86A  call 00000h
+  D86D  call abre_rom
+  D870  ret
+Bytes de src/datos.asm que nadie ha leido:
+  0EF4-0EFD  (10)
+  1169-116B  (3)
+  15D6-15D7  (2)
+  163F-16F0  (178)
+  16F5-16F5  (1)
+  1702-1709  (8)
+  174E-1AEC  (927)
+Bytes de datos de src/codigo.asm que nadie ha leido:
+  CFEA CFEB D01D D03F D040 D041 D042 D043 D044 D045 D046 D047 D048 D049 D04A D04B D04C D04D D04E D04F D050 D051 D052 D053 D054 D055 D056 D057 D058 D059 D05A D05B D05C D05D D05E D05F D060 D061 D062 D063 D064 D065 D066 D067 D068 D069 D06A D06B D06C D06D D06E D06F D070 D071 D072 D073 D074 D075 D076 D077 D078 D079 D07A D07B D07C D07D D07E D07F D080 D081 D082 D083 D084 D085 D086 D087 D088 D089 D08A D08B D08C D08D D08E D08F D090 D091 D092 D093 D094 D095 D096 D097 D098 D099 D09A D09B D09C D09D D09E D09F D0A0 D0A1 D0A2 D0A3 D0A4 D0A5 D0A6 D0A7 D0A8 D0AB D0AC D0B3
+Textos que no ha escrito ninguna partida:
+  28  ' El tiempo se ha detenido,huye a toda pri-sa.\r'
+  36  ' No esta aqui.\r'
+  43  'la llave'
+  46  ' Necesitas la llave.\r'
+  66  ' La puerta se cierra a tus espaldas.\r'
+  67  'LLevas '
+  70  ' No llevas nada '
+  77  ' Hay un mensaje para ti.\r'
+  99  ' Gurka dice:\r'
+  106  'ira para entrar en el Templo.\r'

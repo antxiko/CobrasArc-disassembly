@@ -1,0 +1,10 @@
+B 0x9081 El final del fichero COBRA. La cinta lo carga en 0x9000 y empieza por aqui (BLOAD"CAS:",R): baja el cargador en BASIC a
+B 0x9081 0x8000, donde el MSX espera los programas, y lo pone en marcha como si se hubiera escrito RUN.
+L 0x9081 lleva_y_arranca
+C 0x9081 El programa, tal como lo ha dejado la cinta
+C 0x9084 Donde empieza la memoria del BASIC
+C 0x9087 128 bytes
+C 0x908A Al principio de la memoria del BASIC
+C 0x908C Primera direccion libre detras de lo copiado
+C 0x908F VARTAB: ahi empiezan las variables del BASIC
+C 0x9092 Dentro de la ROM del BASIC: borra variables (0x629A) y ejecuta desde la primera linea (0x4601), un RUN sin escribirlo

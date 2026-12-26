@@ -1,0 +1,24 @@
+0xCC00 la llama el USR1 (0xD838)
+0xCCD8 la llama el USR2 (0xD842)
+0xCCFA la llama el USR3 (0xD84C)
+0xD366 la llama el USR4 (0xD856)
+0xD7C1 la llama el USR5 (0xD860)
+0xD835 DEFUSR1 de la linea 5 del juego
+0xD83F DEFUSR2 de la linea 5 del juego
+0xD849 DEFUSR3 de la linea 5 del juego
+0xD853 DEFUSR4 de la linea 5 del juego
+0xD85D DEFUSR5 de la linea 5 del juego
+0xD867 sexto envoltorio, con la misma forma que los cinco anteriores; ningun DEFUSR lo usa
+0xD871 DEFUSR0 de la linea 5 del juego: ejecuta (jp (hl) de 0xD881) la direccion que se le pasa
+0xD61C USR0(&HD61C), lineas 10 y 9111: destino del jp (hl) de 0xD881
+0xD76B USR0(&HD76B), lineas 100 y 4620
+0xD0B4 USR0(&HD0B4), linea 155
+0xD79E USR0(&HD79E), lineas 4330 y 9130
+0xD538 USR0(&HD538), linea 2180
+0xD80B USR0(&HD80B), linea 910
+0xD486 USR0(&HD486), linea 4020
+0xD46C dos instrucciones pegadas delante de 0xD470, con el principio de las rutinas de USR; nadie la llama
+0xD5F6 destino de los jp (ix) de 0xD615 y 0xD619: ix = 0xD5F6 mas 0, 1, 2 o 3 (0xD5EE a 0xD5F2)
+0xD5F7 lo mismo, un nop menos
+0xD5F8 lo mismo, dos nop menos
+0xD5F9 lo mismo, tres nop menos

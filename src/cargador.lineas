@@ -1,0 +1,4 @@
+# Comentarios del cargador. El formato, en tools/basic.py (comentarios)
+S 1 El cargador: una sola linea. La cinta lo deja en 0x9000 y su propia rutina (src/cargador_mueve.asm) lo baja aqui y lo arranca.
+1 Mientras carga, 0xFFB1 (el gancho de los errores del BASIC) lleva un JP 0: cualquier error, o cortar la carga, reinicia el ordenador; al acabar se cambia por un RET. Los cinco BLOAD son SEGM, SCR y DAT (los tres se ejecutan), COD (sin R: solo se deja en su sitio) y PRO, la aventura, que se arranca con USR en 0xA094.
+F 8080 Un byte de mas detras del programa: la rutina que lo baja copia 128 y este no se lo lleva.
